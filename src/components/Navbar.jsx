@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { useCart } from '../context/CartContext';
-import { ShoppingBag, Menu, X } from './Icons';
+import { useTheme } from '../context/ThemeContext';
+import { ShoppingBag, Menu, X, Sun, Moon, Monitor } from './Icons';
 
 export default function Navbar() {
   const { totalItemCount, setIsCartOpen } = useCart();
+  const { theme, effectiveTheme, setTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -21,184 +23,239 @@ export default function Navbar() {
     }
   };
 
+  const cycleTheme = () => {
+    if (theme === 'light') setTheme('dark');
+    else if (theme === 'dark') setTheme('system');
+    else setTheme('light');
+  };
+
   return (
     <div className="fixed top-0 left-0 right-0 z-50">
-      {/* Top Pre-Order Announcement Ticker */}
-      <div className="bg-[#0B0E14] border-b border-white/[0.06] py-2 px-4 text-center">
-        <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 sm:gap-3 text-[11px] sm:text-xs text-slate-300 font-sans font-medium">
-          <span className="inline-flex items-center gap-1.5 text-cyan-400 font-semibold uppercase text-[10px] tracking-wider bg-cyan-400/10 px-2 py-0.5 rounded-full border border-cyan-400/20">
+      
+      {/* Top Announcement Bar */}
+      <div className="bg-neutral-900 text-white dark:bg-black dark:text-neutral-200 py-2 px-4 text-center border-b border-neutral-800 dark:border-white/10 transition-colors">
+        <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 sm:gap-3 text-xs font-medium">
+          <span className="inline-flex items-center gap-1.5 bg-neutral-800 dark:bg-white/10 text-neutral-200 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">
             Batch 001
           </span>
-          <span className="hidden sm:inline text-slate-400">•</span>
-          <span>Pre-Orders Live • 40mg Caffeine Micro-Strips</span>
-          <span className="hidden md:inline text-slate-400">•</span>
-          <span className="hidden md:inline text-cyan-300 font-semibold">
-            🖤 Early Black Friday Sale — Flat 15% OFF + Free Delivery
+          <span className="hidden sm:inline text-neutral-500">•</span>
+          <span className="font-semibold text-neutral-100">Early Black Friday: Flat 15% OFF</span>
+          <span className="hidden md:inline text-neutral-400">
+            (5-Pack ₹195 • 10-Pack ₹339)
           </span>
+          <span className="hidden sm:inline text-neutral-500">•</span>
+          <span className="text-emerald-400 font-medium">Free Delivery</span>
         </div>
       </div>
 
       {/* Main Navigation Bar */}
       <header
-        className={`transition-all duration-300 ${
+        className={`transition-all duration-200 ${
           scrolled
-            ? 'bg-[#060709]/90 backdrop-blur-xl border-b border-white/[0.08] py-3.5 shadow-xl'
-            : 'bg-transparent py-4 sm:py-5'
+            ? 'bg-white/90 dark:bg-[#0B0D12]/90 backdrop-blur-md border-b border-neutral-200/80 dark:border-white/[0.08] py-3.5 shadow-sm'
+            : 'bg-white/60 dark:bg-[#0B0D12]/60 backdrop-blur-sm border-b border-neutral-200/40 dark:border-white/[0.04] py-4'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-8 flex items-center justify-between">
           
-          {/* Brand Wordmark */}
+          {/* Brand Logo */}
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="flex items-center gap-2 group text-left cursor-pointer active:scale-98 transition-transform"
+            className="flex items-baseline gap-2 group text-left cursor-pointer active:scale-95 transition-transform"
           >
-            <span className="text-xl sm:text-2xl font-black font-heading tracking-tight text-white">
+            <span className="text-2xl font-black tracking-tight text-neutral-900 dark:text-white">
               KAFF'S
             </span>
-            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 inline-block mb-1" />
-            <span className="text-xs sm:text-sm font-semibold tracking-[0.2em] text-slate-400 group-hover:text-white transition-colors uppercase">
+            <span className="text-[11px] font-bold tracking-[0.2em] text-neutral-500 dark:text-neutral-400 uppercase">
               ENERGY
             </span>
           </button>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-8 text-xs font-sans tracking-wide uppercase font-semibold text-slate-400">
+          <nav className="hidden md:flex items-center gap-7 text-xs font-semibold text-neutral-600 dark:text-neutral-300">
             <button
-              onClick={() => scrollToSection('product')}
-              className="hover:text-white transition-colors cursor-pointer py-1"
+              onClick={() => scrollToSection('situations')}
+              className="hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer py-1"
             >
-              The Strip
+              When to Use
+            </button>
+            <button
+              onClick={() => scrollToSection('shop')}
+              className="hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer py-1 flex items-center gap-1.5"
+            >
+              <span>Shop Packs</span>
+              <span className="px-1.5 py-0.2 bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 rounded text-[9.5px] font-bold">15% OFF</span>
+            </button>
+            <button
+              onClick={() => scrollToSection('reviews')}
+              className="hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer py-1 flex items-center gap-1"
+            >
+              <span>Reviews</span>
+              <span className="text-amber-500">★ 4.9</span>
+              <span className="text-neutral-400 text-[10px]">(21)</span>
             </button>
             <button
               onClick={() => scrollToSection('how-it-works')}
-              className="hover:text-white transition-colors cursor-pointer py-1"
+              className="hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer py-1"
             >
               How It Works
             </button>
             <button
-              onClick={() => scrollToSection('why-kaffs')}
-              className="hover:text-white transition-colors cursor-pointer py-1"
+              onClick={() => scrollToSection('specifications')}
+              className="hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer py-1"
             >
-              Why KAFF'S
-            </button>
-            <button
-              onClick={() => scrollToSection('compare')}
-              className="hover:text-white transition-colors cursor-pointer py-1"
-            >
-              Comparison
-            </button>
-            <button
-              onClick={() => scrollToSection('film')}
-              className="hover:text-white transition-colors cursor-pointer py-1"
-            >
-              Film
+              Formula Facts
             </button>
             <button
               onClick={() => scrollToSection('faq')}
-              className="hover:text-white transition-colors cursor-pointer py-1"
+              className="hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer py-1"
             >
               FAQ
             </button>
           </nav>
 
-          {/* Right Action: Pre-Order & Cart */}
-          <div className="flex items-center gap-3 sm:gap-4">
+          {/* Right Action Buttons */}
+          <div className="flex items-center gap-3">
+            
+            {/* Theme Toggle Button (Light / Dark / Auto) */}
             <button
-              onClick={() => scrollToSection('shop')}
-              className="hidden sm:inline-flex items-center gap-1.5 text-xs font-sans font-bold tracking-wider uppercase bg-white text-black px-5 py-2.5 rounded-full hover:bg-slate-200 active:scale-95 transition-all shadow-md cursor-pointer"
+              onClick={cycleTheme}
+              className="p-2 rounded-full border border-neutral-200 dark:border-white/15 bg-neutral-100 dark:bg-white/[0.06] text-neutral-700 dark:text-neutral-200 hover:text-neutral-900 dark:hover:text-white transition-all cursor-pointer shadow-xs"
+              title={`Theme: ${theme} (Click to toggle Light / Dark / System)`}
             >
-              <span>PRE-ORDER NOW</span>
-              <span className="text-cyan-600 font-extrabold text-[11px]">→</span>
+              {theme === 'system' ? (
+                <Monitor className="w-4 h-4" />
+              ) : effectiveTheme === 'dark' ? (
+                <Moon className="w-4 h-4" />
+              ) : (
+                <Sun className="w-4 h-4 text-amber-500" />
+              )}
             </button>
 
-            {/* Cart Icon Trigger */}
+            {/* Cart Bag Button */}
             <button
               onClick={() => setIsCartOpen(true)}
-              className="relative p-2.5 rounded-full bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white active:scale-95 transition-all cursor-pointer flex items-center justify-center border border-white/10"
+              className="relative p-2.5 rounded-full border border-neutral-200 dark:border-white/15 bg-neutral-100 dark:bg-white/[0.06] text-neutral-800 dark:text-neutral-200 hover:text-neutral-950 dark:hover:text-white transition-all cursor-pointer shadow-xs flex items-center justify-center active:scale-95"
               aria-label="Open Shopping Bag"
             >
               <ShoppingBag className="w-4 h-4" />
               {totalItemCount > 0 && (
-                <span className="absolute -top-1 -right-1 text-[10px] font-bold text-black bg-cyan-400 w-5 h-5 rounded-full flex items-center justify-center shadow-md">
+                <span className="absolute -top-1 -right-1 w-5 h-5 bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 text-[10px] font-black rounded-full flex items-center justify-center shadow-md animate-pulse">
                   {totalItemCount}
                 </span>
               )}
             </button>
 
-            {/* Mobile Hamburger Toggle */}
+            {/* Quick Buy CTA Header */}
+            <button
+              onClick={() => scrollToSection('shop')}
+              className="hidden lg:inline-flex items-center px-4 py-2 rounded-full font-bold text-xs bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-all cursor-pointer shadow-sm active:scale-95"
+            >
+              GET KAFF'S • FROM ₹195
+            </button>
+
+            {/* Mobile Menu Hamburger */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 text-slate-300 hover:text-white active:scale-90 transition-all cursor-pointer"
-              aria-label="Toggle Menu"
+              className="md:hidden p-2 rounded-full border border-neutral-200 dark:border-white/15 text-neutral-700 dark:text-neutral-300"
+              aria-label="Toggle Navigation Menu"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6 text-white" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
+
           </div>
 
         </div>
 
-        {/* Mobile Navigation Drawer */}
+        {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden bg-[#0A0D14]/98 backdrop-blur-2xl border-b border-white/10 px-6 py-6 space-y-4 animate-in slide-in-from-top-2 duration-200 shadow-2xl">
-            <div className="flex flex-col space-y-3.5 text-sm font-sans tracking-wide uppercase font-semibold text-slate-300">
+          <div className="md:hidden mt-3 px-6 py-6 bg-white dark:bg-[#11141C] border-b border-neutral-200 dark:border-white/10 space-y-4 shadow-xl">
+            <div className="flex flex-col space-y-3 text-sm font-semibold text-neutral-700 dark:text-neutral-300">
               <button
-                onClick={() => scrollToSection('product')}
-                className="text-left py-2 hover:text-cyan-300 transition-colors border-b border-white/[0.04] flex items-center justify-between"
+                onClick={() => scrollToSection('situations')}
+                className="text-left py-2 border-b border-neutral-100 dark:border-white/5"
               >
-                <span>The Strip</span>
-                <span className="text-xs text-cyan-400 font-mono">40mg</span>
+                When to Use (Real Life Scenarios)
+              </button>
+              <button
+                onClick={() => scrollToSection('shop')}
+                className="text-left py-2 border-b border-neutral-100 dark:border-white/5 flex items-center justify-between"
+              >
+                <span>Shop Early Black Friday</span>
+                <span className="text-xs text-emerald-600 dark:text-emerald-400 font-bold">15% OFF</span>
+              </button>
+              <button
+                onClick={() => scrollToSection('reviews')}
+                className="text-left py-2 border-b border-neutral-100 dark:border-white/5 flex items-center justify-between"
+              >
+                <span>Verified Customer Reviews</span>
+                <span className="text-amber-500 font-bold">★ 4.9 (21)</span>
               </button>
               <button
                 onClick={() => scrollToSection('how-it-works')}
-                className="text-left py-2 hover:text-cyan-300 transition-colors border-b border-white/[0.04] flex items-center justify-between"
+                className="text-left py-2 border-b border-neutral-100 dark:border-white/5"
               >
-                <span>How It Works</span>
-                <span className="text-xs text-slate-500">30 Seconds</span>
+                How It Works (Dissolves in 30s)
               </button>
               <button
-                onClick={() => scrollToSection('why-kaffs')}
-                className="text-left py-2 hover:text-cyan-300 transition-colors border-b border-white/[0.04] flex items-center justify-between"
+                onClick={() => scrollToSection('specifications')}
+                className="text-left py-2 border-b border-neutral-100 dark:border-white/5"
               >
-                <span>Why KAFF'S</span>
-                <span className="text-xs text-slate-500">Zero Crash</span>
-              </button>
-              <button
-                onClick={() => scrollToSection('compare')}
-                className="text-left py-2 hover:text-cyan-300 transition-colors border-b border-white/[0.04] flex items-center justify-between"
-              >
-                <span>Vs. Energy Drinks</span>
-                <span className="text-xs text-slate-500">0 Sugar</span>
-              </button>
-              <button
-                onClick={() => scrollToSection('film')}
-                className="text-left py-2 hover:text-cyan-300 transition-colors border-b border-white/[0.04] flex items-center justify-between"
-              >
-                <span>Brand Film</span>
-                <span className="text-xs text-cyan-400">Watch</span>
+                Formula & Nutrition Facts
               </button>
               <button
                 onClick={() => scrollToSection('faq')}
-                className="text-left py-2 hover:text-cyan-300 transition-colors flex items-center justify-between"
+                className="text-left py-2"
               >
-                <span>FAQ</span>
-                <span className="text-xs text-slate-500">Common Questions</span>
+                Frequently Asked Questions
               </button>
             </div>
 
-            <div className="pt-2">
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  scrollToSection('shop');
-                }}
-                className="w-full py-3.5 rounded-full bg-white text-black font-sans font-bold text-xs tracking-wider uppercase text-center active:scale-98 transition-transform shadow-lg"
-              >
-                PRE-ORDER BATCH 001 (FROM ₹195)
-              </button>
+            <div className="pt-2 flex items-center justify-between border-t border-neutral-100 dark:border-white/10">
+              <span className="text-xs text-neutral-500">Theme</span>
+              <div className="flex items-center gap-1.5">
+                <button
+                  onClick={() => setTheme('light')}
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1 ${
+                    theme === 'light'
+                      ? 'bg-neutral-900 text-white dark:bg-white dark:text-black'
+                      : 'bg-neutral-100 dark:bg-white/10 text-neutral-600 dark:text-neutral-300'
+                  }`}
+                >
+                  <Sun className="w-3.5 h-3.5" /> Light
+                </button>
+                <button
+                  onClick={() => setTheme('dark')}
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1 ${
+                    theme === 'dark'
+                      ? 'bg-neutral-900 text-white dark:bg-white dark:text-black'
+                      : 'bg-neutral-100 dark:bg-white/10 text-neutral-600 dark:text-neutral-300'
+                  }`}
+                >
+                  <Moon className="w-3.5 h-3.5" /> Dark
+                </button>
+                <button
+                  onClick={() => setTheme('system')}
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1 ${
+                    theme === 'system'
+                      ? 'bg-neutral-900 text-white dark:bg-white dark:text-black'
+                      : 'bg-neutral-100 dark:bg-white/10 text-neutral-600 dark:text-neutral-300'
+                  }`}
+                >
+                  <Monitor className="w-3.5 h-3.5" /> Auto
+                </button>
+              </div>
             </div>
+
+            <button
+              onClick={() => scrollToSection('shop')}
+              className="w-full py-3.5 rounded-full font-bold text-xs uppercase tracking-wider bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 transition-all text-center"
+            >
+              CLAIM EARLY BLACK FRIDAY • FROM ₹195
+            </button>
           </div>
         )}
+
       </header>
     </div>
   );

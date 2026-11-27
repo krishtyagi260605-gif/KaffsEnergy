@@ -4,97 +4,80 @@ export default function HowItWorks() {
   const steps = [
     {
       num: '01',
-      title: 'Peel',
+      title: 'Slide Out',
       timing: 'Instant',
-      description: 'Slide out a single moisture-sealed micro-strip from the pocket pack. Flat as a card, ready anywhere.',
+      description: 'Slide out a single moisture-sealed strip from the pocket carton. Paper-flat, fits anywhere.',
       icon: '📂',
     },
     {
       num: '02',
-      title: 'Place',
+      title: 'Place on Tongue',
       timing: '1 Second',
-      description: 'Place the strip directly on your tongue. No water, no glass, no shaker bottle needed.',
+      description: 'Place the strip flat on your tongue. No water, no glass, no shaker bottle needed.',
       icon: '👅',
     },
     {
       num: '03',
-      title: 'Dissolve',
+      title: 'Dissolves Smoothly',
       timing: '30 Seconds',
-      description: 'The strip dissolves smoothly on contact with your tongue, releasing bioactive nootropics and crisp flavor — Cool Mint or Coffee Clash.',
+      description: 'Melts on contact with your tongue in 30s, releasing crisp Cool Mint or roasted Coffee Clash flavor.',
       icon: '⚡',
     },
     {
       num: '04',
-      title: 'Activate',
+      title: 'Feel the Clarity',
       timing: '3–5 Minutes',
-      description: 'Absorbs directly through your oral mucosa into your bloodstream for fast, clean, jitter-free focus.',
+      description: 'Absorbs through your mouth directly into the bloodstream for smooth, jitter-free alertness.',
       icon: '🎯',
     },
   ];
 
   return (
-    <section id="how-it-works" className="py-24 sm:py-32 bg-[#090B10] border-t border-white/[0.06] relative">
+    <section id="how-it-works" className="py-20 sm:py-28 bg-white dark:bg-[#0E1017] text-neutral-900 dark:text-neutral-100 border-t border-neutral-200/80 dark:border-white/[0.08] transition-colors duration-200">
       <div className="max-w-6xl mx-auto px-6 sm:px-8 space-y-14">
         
         {/* Section Header */}
-        <div className="max-w-2xl space-y-3">
-          <div className="text-xs font-sans tracking-[0.2em] text-cyan-400 font-bold uppercase">
-            HOW IT WORKS
+        <div className="max-w-xl space-y-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-100 dark:bg-white/[0.06] text-xs font-semibold text-neutral-700 dark:text-neutral-300">
+            <span>Simple & Fast</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black font-heading tracking-tight text-white uppercase leading-[1.05]">
-            FAST ENERGY. <br />
-            <span className="text-slate-400">NO WATER NEEDED.</span>
+          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-neutral-900 dark:text-white leading-[1.1]">
+            Clean caffeine in 4 steps. <br />
+            <span className="text-neutral-500 dark:text-neutral-400">Zero water required.</span>
           </h2>
-          <p className="text-base text-slate-300 font-normal leading-relaxed pt-1">
-            Engineered for moments you can't carry a beverage or wait 45 minutes for stomach digestion.
+          <p className="text-base text-neutral-600 dark:text-neutral-300 leading-relaxed">
+            Designed for busy moments when you can't carry a drink or wait 45 minutes for stomach digestion.
           </p>
         </div>
 
         {/* 4 Step Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {steps.map((s) => (
             <div
               key={s.num}
-              className="p-6 rounded-3xl bg-[#0F121A]/80 border border-white/[0.07] hover:border-white/20 transition-all duration-300 space-y-4 relative group"
+              className="p-6 rounded-3xl bg-[#F9FAFB] dark:bg-[#131620] border border-neutral-200/80 dark:border-white/[0.08] shadow-[0_2px_8px_rgba(0,0,0,0.02)] hover:border-neutral-400 dark:hover:border-white/20 transition-all space-y-4"
             >
               <div className="flex items-center justify-between">
-                <span className="text-xs font-mono font-bold tracking-widest text-slate-500 group-hover:text-cyan-400 transition-colors">
-                  {s.num}
-                </span>
-                <span className="text-xs font-medium text-cyan-300 bg-cyan-950/60 border border-cyan-500/20 px-2.5 py-1 rounded-full">
+                <span className="text-3xl">{s.icon}</span>
+                <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-full bg-neutral-200 dark:bg-white/10 text-neutral-700 dark:text-neutral-300">
                   {s.timing}
                 </span>
               </div>
 
-              <div className="space-y-1 pt-1">
-                <div className="text-2xl font-black font-heading text-white tracking-tight">
-                  {s.title}
+              <div className="space-y-1.5 pt-2">
+                <div className="text-xs font-bold text-neutral-400 dark:text-neutral-500 uppercase tracking-wider">
+                  Step {s.num}
                 </div>
-                <p className="text-xs sm:text-sm text-slate-400 font-normal leading-relaxed">
-                  {s.description}
-                </p>
+                <h3 className="text-xl font-bold text-neutral-900 dark:text-white">
+                  {s.title}
+                </h3>
               </div>
+
+              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed font-normal">
+                {s.description}
+              </p>
             </div>
           ))}
-        </div>
-
-        {/* Sublingual Science Callout */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#0F131C] to-[#0A0D14] border border-white/[0.08] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-1.5 max-w-2xl">
-            <div className="text-xs uppercase font-bold tracking-wider text-cyan-400">
-              The Sublingual Advantage
-            </div>
-            <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
-              When caffeine is swallowed in drinks or pills, it must pass through the gastrointestinal tract and liver before reaching your bloodstream. Oral strips bypass the gut for faster onset and zero stomach irritation.
-            </p>
-          </div>
-          <div className="flex items-center gap-3 bg-white/5 border border-white/10 rounded-2xl p-4 flex-shrink-0">
-            <div className="text-3xl">⏱️</div>
-            <div>
-              <div className="text-white font-bold text-sm">3–5 Min Kick</div>
-              <div className="text-xs text-slate-400">vs 30–45 min for liquids</div>
-            </div>
-          </div>
         </div>
 
       </div>

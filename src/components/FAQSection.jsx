@@ -7,44 +7,44 @@ export default function FAQSection() {
   const faqs = [
     {
       q: 'How do KAFF\'S caffeine strips work?',
-      a: 'Place a single strip directly on your tongue. It dissolves smoothly in 30 seconds, absorbing bioactive caffeine and nootropics sublingually directly through your oral mucosa into your bloodstream in 3–5 minutes. No water, no chewing, no stomach digestion required.',
+      a: 'Place a single strip directly on your tongue. It dissolves smoothly in 30 seconds, absorbing caffeine and nootropics directly through your oral mucosa into your bloodstream in 3–5 minutes. No water, no chewing, no waiting for stomach digestion.',
     },
     {
-      q: 'What is inside the formula and how much caffeine per strip?',
-      a: 'Each strip contains a synergistic bioactive formula: 40mg pure caffeine, 10mg L-Theanine (for smooth focus without spikes or jitters), 1mg Vitamin B6 (52.6% RDA), and 1mcg Vitamin B12 (45.5% RDA). Zero sugar, zero calories, GMP certified.',
+      q: 'How much caffeine is in each strip?',
+      a: 'Each strip contains 40mg of pure caffeine (about the same as an espresso shot) combined with 10mg L-Theanine for smooth focus without jittery hands, plus Vitamin B6 and B12. Zero sugar, zero calories.',
     },
     {
-      q: 'What flavors and packs are available in Founder Batch 001?',
-      a: 'Available in two signature flavors: ❄️ Cool Mint (crisp arctic peppermint) and ☕ Coffee Clash (dark roast espresso). Choose between Pack of 5 (₹229 → ₹195) and Pack of 10 (₹399 → ₹339) with our Early Black Friday Sale — 15% OFF + Free Pan-India Delivery on all orders.',
+      q: 'What flavors are available and what is the Early Black Friday price?',
+      a: 'We offer two signature flavors: ❄️ Cool Mint (crisp arctic peppermint) and ☕ Coffee Clash (dark roast espresso). With our 15% OFF Early Black Friday Sale, the Starter Pack of 5 is ₹195 (MRP ₹229) and the Best Value Pack of 10 is ₹339 (MRP ₹399). Free delivery on all orders.',
     },
     {
-      q: 'When should I take KAFF\'S?',
-      a: 'Anytime you need rapid, clean alertness without liquid bloat — during deep focus work sessions, late night studying, before a workout, competitive gaming, or long highway drives.',
+      q: 'Can I use the founder001 coupon code?',
+      a: 'Yes, if you have been gifted the founder001 coupon, enter it in the cart or checkout. It makes 1 unit of the Pack of 5 100% free (₹0). It is a single-use VIP voucher claimable once.',
     },
     {
       q: 'Is KAFF\'S safe and legally compliant?',
-      a: 'Yes. KAFF\'S Energy is manufactured in state-of-the-art GMP-certified facilities (BonAiyu Health, FSSAI Lic. 11220302000169) and marketed under FSSAI Reg. No. 22726701000408. Formulated for healthy adults. Not recommended for children, pregnant or lactating women.',
+      a: 'Yes. KAFF\'S Energy is manufactured in state-of-the-art GMP-certified facilities (BonAiyu Health, FSSAI Lic. 11220302000169) and marketed under FSSAI Reg. No. 22726701000408. Formulated for healthy adults aged 18+.',
     },
     {
-      q: 'When will my pre-order be delivered?',
-      a: 'Batch 001 is currently in limited first-run production and dispatches within 2–3 weeks. Once dispatched, you will receive full WhatsApp and SMS courier tracking to your doorstep.',
+      q: 'When will my order arrive?',
+      a: 'Batch 001 is currently in limited first-run production and dispatches within 2–3 weeks. Once dispatched, you receive live SMS and WhatsApp tracking to your doorstep.',
     },
   ];
 
   return (
-    <section id="faq" className="py-24 sm:py-32 bg-[#060709] border-t border-white/[0.06]">
+    <section id="faq" className="py-20 sm:py-28 bg-[#FAFAFA] dark:bg-[#0B0D12] text-neutral-900 dark:text-neutral-100 border-t border-neutral-200/80 dark:border-white/[0.08] transition-colors duration-200">
       <div className="max-w-3xl mx-auto px-6 sm:px-8 space-y-10">
         
-        <div className="space-y-2">
-          <div className="text-xs font-sans tracking-[0.2em] text-cyan-400 font-bold uppercase">
-            COMMON QUESTIONS
+        <div className="space-y-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-200/60 dark:bg-white/10 text-xs font-semibold text-neutral-700 dark:text-neutral-300">
+            <span>Got Questions?</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black font-heading tracking-tight text-white uppercase">
-            FAQ.
+          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-neutral-900 dark:text-white">
+            Frequently Asked Questions
           </h2>
         </div>
 
-        <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+        <div className="divide-y divide-neutral-200 dark:divide-white/10 border-y border-neutral-200 dark:border-white/10">
           {faqs.map((faq, idx) => {
             const isOpen = openIdx === idx;
             return (
@@ -53,16 +53,16 @@ export default function FAQSection() {
                   onClick={() => setOpenIdx(isOpen ? null : idx)}
                   className="w-full flex items-center justify-between gap-4 text-left cursor-pointer group"
                 >
-                  <span className="text-base sm:text-lg font-bold text-white group-hover:text-cyan-300 transition-colors">
+                  <span className="text-base sm:text-lg font-bold text-neutral-900 dark:text-white group-hover:text-neutral-600 dark:group-hover:text-neutral-300 transition-colors">
                     {faq.q}
                   </span>
-                  <span className="text-slate-400 group-hover:text-white transition-colors">
+                  <span className="text-neutral-500 dark:text-neutral-400">
                     {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
                   </span>
                 </button>
 
                 {isOpen && (
-                  <p className="pt-3 text-sm sm:text-base text-slate-300 font-normal leading-relaxed">
+                  <p className="pt-3 text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed font-normal">
                     {faq.a}
                   </p>
                 )}

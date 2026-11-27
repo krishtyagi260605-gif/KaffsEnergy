@@ -8,28 +8,30 @@ export default function BrandClosing() {
   };
 
   return (
-    <section className="py-28 sm:py-40 bg-[#060709] border-t border-white/[0.06] relative overflow-hidden text-center">
-      <div className="max-w-4xl mx-auto px-6 sm:px-8 relative z-10 space-y-8">
+    <section className="py-24 sm:py-36 bg-white dark:bg-[#0E1017] border-t border-neutral-200/80 dark:border-white/[0.08] relative overflow-hidden text-center transition-colors duration-200">
+      <div className="max-w-3xl mx-auto px-6 sm:px-8 space-y-6">
         
-        <div className="text-xs font-sans tracking-[0.25em] uppercase text-cyan-400 font-bold">
-          KAFF'S ENERGY • BATCH 001
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-100 dark:bg-white/[0.06] text-xs font-semibold text-neutral-700 dark:text-neutral-300">
+          <span>Batch 001 Allocation Live</span>
         </div>
 
-        <h2 className="text-5xl sm:text-7xl lg:text-8xl font-black font-heading tracking-tight text-white uppercase leading-[0.95]">
-          STAY SHARP. <br />
-          <span className="text-gradient-white">STAY MOVING.</span>
+        <h2 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-neutral-900 dark:text-white leading-[1.08]">
+          Focus that moves as fast <br />
+          <span className="text-neutral-500 dark:text-neutral-400">
+            as the rest of your life.
+          </span>
         </h2>
 
-        <p className="text-base sm:text-lg text-slate-300 max-w-md mx-auto font-normal">
-          Instant sublingual caffeine in your pocket. No sugar. No water. No crash.
+        <p className="text-base text-neutral-600 dark:text-neutral-300 max-w-lg mx-auto font-normal">
+          Keep a pack in your wallet, car, or gym bag. Clean energy whenever you need it most.
         </p>
 
-        <div className="pt-2">
+        <div className="pt-4">
           <button
             onClick={scrollToShop}
-            className="px-8 sm:px-10 py-4 sm:py-5 rounded-full bg-white text-black font-sans font-bold text-xs tracking-wider uppercase hover:bg-slate-200 transition-all duration-200 inline-flex items-center gap-2.5 shadow-2xl active:scale-98 cursor-pointer"
+            className="px-8 sm:px-10 py-4 sm:py-4.5 rounded-full bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 font-bold text-xs uppercase tracking-wider transition-all inline-flex items-center gap-2.5 shadow-xl active:scale-95 cursor-pointer"
           >
-            <span>PRE-ORDER NOW — FROM ₹195</span>
+            <span>CLAIM EARLY BLACK FRIDAY • FROM ₹195</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>

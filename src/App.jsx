@@ -1,15 +1,16 @@
 import React, { useState, useEffect } from 'react';
+import { ThemeProvider } from './context/ThemeContext';
 import { CartProvider } from './context/CartContext';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
-import ProductFeature from './components/ProductFeature';
+import SituationsSection from './components/SituationsSection';
+import ProductShowcase from './components/ProductShowcase';
+import ReviewsSection from './components/ReviewsSection';
 import HowItWorks from './components/HowItWorks';
 import ComparisonSection from './components/ComparisonSection';
-import WhyKaffs from './components/WhyKaffs';
-import FilmSection from './components/FilmSection';
-import ProductShowcase from './components/ProductShowcase';
-import BrandClosing from './components/BrandClosing';
+import ProductFeature from './components/ProductFeature';
 import FAQSection from './components/FAQSection';
+import BrandClosing from './components/BrandClosing';
 import Footer from './components/Footer';
 import CartDrawer from './components/CartDrawer';
 import CheckoutModal from './components/CheckoutModal';
@@ -51,49 +52,54 @@ export default function App() {
   if (isAdminRoute) {
     return <AdminPortal onExit={handleExitAdmin} />;
   }
+
   return (
-    <CartProvider>
-      <div className="min-h-screen bg-[#060709] text-slate-100 font-sans selection:bg-cyan-400 selection:text-black">
-        {/* Navigation */}
-        <Navbar />
+    <ThemeProvider>
+      <CartProvider>
+        <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#0B0D12] text-neutral-900 dark:text-neutral-100 font-sans selection:bg-neutral-900 selection:text-white dark:selection:bg-white dark:selection:text-black transition-colors duration-200">
+          
+          {/* Navigation Bar with Light/Dark/System Theme Toggle & Cart */}
+          <Navbar />
 
-        {/* 01 — Hero (POCKET ENERGY. ZERO BOTTLE. + 4 Value Pillars) */}
-        <HeroSection />
+          {/* 01 — Hero (Top Emotion: Why Buy, 30s Dissolve, Relatable Hook, 4.9 Rating) */}
+          <HeroSection />
 
-        {/* 02 — The Strip (Packaging Render, 40mg Caffeine, 0 Sugar, 0 Cal) */}
-        <ProductFeature />
+          {/* 02 — Everyday Situations (3 PM Slump, Highway Drives, Pre-Workout, Deep Work) */}
+          <SituationsSection />
 
-        {/* 03 — How It Works (4 Steps: Peel, Place, Dissolve in 30s, Activate) */}
-        <HowItWorks />
+          {/* 03 — Shop Early Black Friday (5-Pack ₹195, 10-Pack ₹339 — 15% OFF) */}
+          <ProductShowcase />
 
-        {/* 04 — Comparison (KAFF'S vs Energy Drinks vs Cafe Coffee) */}
-        <ComparisonSection />
+          {/* 04 — Verified Customer Reviews (21 Reviews, 4.9 Rating, Interactive Review Modal) */}
+          <ReviewsSection />
 
-        {/* 05 — Why KAFF'S (Fast Absorption, Clean Focus, Pocket Sized) */}
-        <WhyKaffs />
+          {/* 05 — How It Works (Slide Out, Place on Tongue, 30s Dissolve, Clean Focus) */}
+          <HowItWorks />
 
-        {/* 06 — Film Section (4K Brand Film Player) */}
-        <FilmSection />
+          {/* 06 — Real-World Comparison (KAFF'S vs Energy Drinks vs Cafe Coffee) */}
+          <ComparisonSection />
 
-        {/* 07 — Shop (Pack of 5 ₹229, Pack of 10 ₹399 with Sensory Flavor Profiles) */}
-        <ProductShowcase />
+          {/* 07 — Product Specifications Downward (Packaging Nutrition Breakdown & Nootropics) */}
+          <ProductFeature />
 
-        {/* Common Questions */}
-        <FAQSection />
+          {/* 08 — Frequently Asked Questions */}
+          <FAQSection />
 
-        {/* 06 — Final Brand Statement (STAY SHARP. STAY MOVING. / KAFF'S ENERGY.) */}
-        <BrandClosing />
+          {/* 09 — Final Human Brand Closing */}
+          <BrandClosing />
 
-        {/* 07 — Footer (Clean, Editorial, FSSAI Licensed & Certified) */}
-        <Footer />
+          {/* 10 — Clean Footer with Legal Policies & FSSAI Licensing */}
+          <Footer />
 
-        {/* Mobile Floating Quick-Buy Bar */}
-        <MobileStickyBar />
+          {/* Mobile Floating Quick-Buy Bar */}
+          <MobileStickyBar />
 
-        {/* Preserved E-Commerce Modals */}
-        <CartDrawer />
-        <CheckoutModal />
-      </div>
-    </CartProvider>
+          {/* E-Commerce Drawer & Checkout Modals (Cashfree + founder001 Free Pass) */}
+          <CartDrawer />
+          <CheckoutModal />
+
+        </div>
+      </CartProvider>
+    </ThemeProvider>
   );
 }
