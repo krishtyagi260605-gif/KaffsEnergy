@@ -2,20 +2,58 @@
 <html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/brand/kaffs-pack-5.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>KAFF'S Energy — Clean Focus in Your Pocket | Flavored Caffeine Strips</title>
+
+    <!-- Tab Icons, Safari Tab Screen Thumbnail & Apple Touch Icons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="mask-icon" href="/favicon.svg" color="#46CEEA" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta name="theme-color" content="#F7F9FB" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#080D14" media="(prefers-color-scheme: dark)" />
     <meta name="description" content="KAFF'S Energy — 40mg dissolving caffeine strips in Cool Mint and Coffee Clash. Clean focus in 30 seconds with zero sugar and zero liquid." />
     <meta name="keywords" content="KAFF'S energy, caffeine strips, 40mg caffeine, Cool Mint, Coffee Clash, oral dissolving strip, clean energy, no sugar caffeine" />
+
+    <!-- Link Sharing & Tab Overview Rich Preview -->
     <meta property="og:title" content="KAFF'S Energy — Clean Focus in Your Pocket" />
     <meta property="og:description" content="Instant energy for moments you can't wait for coffee. 40mg caffeine dissolving strips in Cool Mint & Coffee Clash." />
-    <meta property="og:image" content="/brand/kaffs-brand-poster.png" />
+    <meta property="og:image" content="https://www.kaffsenergy.shop/brand/kaffs-brand-poster.png" />
     <meta property="og:type" content="website" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="KAFF'S Energy — Clean Focus in Your Pocket" />
+    <meta name="twitter:description" content="40mg fast-dissolving oral caffeine strips. 15% OFF Early Black Friday Sale." />
+    <meta name="twitter:image" content="https://www.kaffsenergy.shop/brand/kaffs-brand-poster.png" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet" />
+
+    <!-- Sync theme before initial paint to match system/saved preference with zero flash -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('kaffs_theme');
+          var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = saved === 'dark' || (saved !== 'light' && sysDark);
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+            document.documentElement.classList.remove('light');
+            document.documentElement.style.colorScheme = 'dark';
+          } else {
+            document.documentElement.classList.add('light');
+            document.documentElement.classList.remove('dark');
+            document.documentElement.style.colorScheme = 'light';
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-[#FAFAFA] dark:bg-[#0B0D12] text-neutral-900 dark:text-neutral-100 font-sans antialiased overflow-x-hidden transition-colors duration-200">
+  <body class="bg-[#F7F9FB] dark:bg-[#080D14] text-[#0A121C] dark:text-slate-100 font-sans antialiased overflow-x-hidden transition-colors duration-200">
     <div id="root"></div>
     <!-- Cashfree Payments SDK v3 -->
     <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>

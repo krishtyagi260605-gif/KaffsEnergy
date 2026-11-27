@@ -1,0 +1,22 @@
+{
+  "name": "KAFF'S Energy — Clean Focus in Your Pocket",
+  "short_name": "KAFF'S",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080D14",
+  "theme_color": "#4AD0EE",
+  "icons": [
+    {
+      "src": "/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/kaffs-icon-square.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

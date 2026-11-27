@@ -4,129 +4,142 @@ import { ShoppingBag, Check } from './Icons';
 
 function ProductCard({ sku, onAddToCart, isFeatured }) {
   const [selectedFlavor, setSelectedFlavor] = useState('Cool Mint');
-
-  const currentImage = selectedFlavor === 'Coffee Clash' ? (sku.coffeeImage || sku.image) : sku.image;
+  const currentImage =
+    selectedFlavor === 'Coffee Clash' ? sku.coffeeImage : sku.image;
 
   return (
     <div
-      className={`rounded-3xl p-6 sm:p-8 md:p-10 flex flex-col justify-between relative transition-all duration-300 ${
+      className={`rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-200 bg-white dark:bg-[#0F1722] ${
         isFeatured
-          ? 'bg-white dark:bg-[#131620] border-2 border-neutral-900 dark:border-white/30 shadow-xl'
-          : 'bg-white dark:bg-[#131620] border border-neutral-200 dark:border-white/10 shadow-sm hover:shadow-md'
+          ? 'border-2 border-[#0E92B2] dark:border-[#4AD0EE]/70 shadow-lg'
+          : 'border border-slate-200 dark:border-white/10 shadow-sm'
       }`}
     >
-      {/* Best Value / SKU Badge */}
-      {sku.badge && (
-        <div className="absolute top-5 right-5 sm:top-7 sm:right-7 z-20">
+      {/* Seamless Obsidian Studio Frame Matched to Packaging Backdrop */}
+      <div className="relative h-72 sm:h-80 w-full bg-[#030509] flex items-center justify-center overflow-hidden border-b border-black/10 dark:border-white/10">
+        <img
+          key={`${sku.id}-${selectedFlavor}`}
+          src={currentImage}
+          alt={`${sku.title} - ${selectedFlavor}`}
+          className={`w-full h-full object-contain transition-transform duration-500 hover:scale-[1.03] ${
+            sku.id === 'kaffs-10' && selectedFlavor === 'Cool Mint'
+              ? 'scale-[1.05] translate-y-1.5'
+              : ''
+          }`}
+          loading="lazy"
+        />
+
+        {/* Smooth edge fade so packaging photos melt cleanly into the studio container */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030509] via-transparent to-[#030509]/35" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-[#030509] to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-[#030509] to-transparent" />
+
+        {/* Clear Price / Pack Pills */}
+        <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
+          <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-md text-white border border-white/15">
+            {sku.strips} Strips • 40mg Each
+          </span>
+
           <span
-            className={`text-xs font-bold tracking-wider uppercase px-3 py-1 rounded-full shadow-xs ${
+            className={`text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full ${
               isFeatured
-                ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-950'
-                : 'bg-neutral-100 text-neutral-700 dark:bg-white/10 dark:text-neutral-300 border border-neutral-200 dark:border-white/15'
+                ? 'bg-[#4AD0EE] text-[#0A121C]'
+                : 'bg-white text-[#0A121C]'
             }`}
           >
             {sku.badge}
           </span>
         </div>
-      )}
-
-      {/* Card Header Info */}
-      <div className="space-y-1.5 pr-20 sm:pr-0">
-        <h3 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 dark:text-white tracking-tight">
-          {sku.title}
-        </h3>
-        <p className="text-xs text-neutral-500 dark:text-neutral-400 font-medium">
-          {sku.strips} Fast-Dissolving Strips • 40mg Caffeine Per Strip
-        </p>
       </div>
 
-      {/* Product Packaging Render */}
-      <div className="my-6 sm:my-8 flex items-center justify-center relative">
-        <div className="w-full max-w-[210px] sm:max-w-[240px] aspect-[4/5] flex items-center justify-center rounded-2xl overflow-hidden transition-all duration-500">
-          <img
-            key={`${sku.id}-${selectedFlavor}`}
-            src={currentImage}
-            alt={`${sku.title} - ${selectedFlavor}`}
-            className="w-full h-full object-contain filter drop-shadow-[0_15px_30px_rgba(0,0,0,0.12)] dark:drop-shadow-[0_20px_40px_rgba(0,0,0,0.6)] hover:scale-105 transition-transform duration-500"
-            loading="lazy"
-          />
-        </div>
-      </div>
+      {/* Clean Details & Controls Area */}
+      <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-5">
+        <div className="space-y-4">
+          {/* Title & Pricing */}
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <h3 className="text-xl sm:text-2xl font-extrabold text-[#0A121C] dark:text-white tracking-tight">
+                {sku.title}
+              </h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">
+                {sku.saleUnitPrice} • Free Pan-India Shipping
+              </p>
+            </div>
 
-      {/* Flavor Selection */}
-      <div className="space-y-2.5 pt-4 border-t border-neutral-100 dark:border-white/[0.08]">
-        <div className="flex items-center justify-between text-xs">
-          <span className="text-neutral-500 dark:text-neutral-400 font-medium">Select Flavor:</span>
-          <span className="font-bold text-neutral-900 dark:text-white">
-            {selectedFlavor}
-          </span>
-        </div>
+            <div className="text-right shrink-0">
+              <div className="flex items-baseline justify-end gap-2">
+                <span className="text-xs text-slate-400 line-through">₹{sku.price}</span>
+                <span className="text-2xl sm:text-3xl font-black text-[#0A121C] dark:text-white">
+                  ₹{sku.salePrice}
+                </span>
+              </div>
+              <span className="inline-block text-[10px] font-bold text-[#0C8BA8] dark:text-[#4AD0EE]">
+                15% Early Black Friday OFF
+              </span>
+            </div>
+          </div>
 
-        <div className="grid grid-cols-2 gap-2">
-          <button
-            type="button"
-            onClick={() => setSelectedFlavor('Cool Mint')}
-            className={`py-3 px-3 rounded-2xl border text-xs font-semibold tracking-wide transition-all flex flex-col items-center justify-center gap-0.5 cursor-pointer active:scale-95 ${
-              selectedFlavor === 'Cool Mint'
-                ? 'bg-neutral-100 dark:bg-white/10 text-neutral-900 dark:text-white border-neutral-400 dark:border-white/40 shadow-xs'
-                : 'bg-neutral-50 dark:bg-white/[0.02] border-neutral-200 dark:border-white/10 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
-            }`}
-          >
-            <span className="flex items-center gap-1 font-bold">❄️ Cool Mint</span>
-            <span className="text-[10px] opacity-75 font-normal">Arctic peppermint</span>
-          </button>
+          {/* Flavor Selector */}
+          <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-white/[0.08]">
+            <div className="flex items-center justify-between text-xs">
+              <span className="text-slate-500 dark:text-slate-400 font-medium">Choose Flavor</span>
+              <span className="font-bold text-[#0A121C] dark:text-white">{selectedFlavor}</span>
+            </div>
 
-          <button
-            type="button"
-            onClick={() => setSelectedFlavor('Coffee Clash')}
-            className={`py-3 px-3 rounded-2xl border text-xs font-semibold tracking-wide transition-all flex flex-col items-center justify-center gap-0.5 cursor-pointer active:scale-95 ${
-              selectedFlavor === 'Coffee Clash'
-                ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 border-amber-300 dark:border-amber-500/40 shadow-xs'
-                : 'bg-neutral-50 dark:bg-white/[0.02] border-neutral-200 dark:border-white/10 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
-            }`}
-          >
-            <span className="flex items-center gap-1 font-bold">☕ Coffee Clash</span>
-            <span className="text-[10px] opacity-75 font-normal">Dark roast espresso</span>
-          </button>
-        </div>
-      </div>
+            <div className="grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={() => setSelectedFlavor('Cool Mint')}
+                className={`py-2.5 px-3 rounded-xl border text-xs font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95 ${
+                  selectedFlavor === 'Cool Mint'
+                    ? 'bg-[#4AD0EE]/15 dark:bg-[#4AD0EE]/15 text-[#096F88] dark:text-[#4AD0EE] border-[#0E92B2] dark:border-[#4AD0EE]'
+                    : 'bg-slate-50 dark:bg-white/[0.03] border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400 hover:border-slate-300'
+                }`}
+              >
+                <span className="w-2.5 h-2.5 rounded-full bg-[#24BFE0]" />
+                <span>Cool Mint</span>
+              </button>
 
-      {/* Price & CTA */}
-      <div className="space-y-3 pt-5">
-        <div className="flex items-baseline justify-between">
-          <div className="flex items-baseline gap-2.5">
-            <span className="text-3xl sm:text-4xl font-black text-neutral-900 dark:text-white">
-              ₹{sku.salePrice}
-            </span>
-            <span className="text-base text-neutral-400 line-through font-medium">
-              ₹{sku.price}
-            </span>
-            <span className="text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800 px-2.5 py-0.5 rounded-full">
-              15% OFF
-            </span>
+              <button
+                type="button"
+                onClick={() => setSelectedFlavor('Coffee Clash')}
+                className={`py-2.5 px-3 rounded-xl border text-xs font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95 ${
+                  selectedFlavor === 'Coffee Clash'
+                    ? 'bg-amber-50 dark:bg-amber-500/15 text-amber-900 dark:text-amber-300 border-amber-500 dark:border-amber-400'
+                    : 'bg-slate-50 dark:bg-white/[0.03] border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400 hover:border-slate-300'
+                }`}
+              >
+                <span className="w-2.5 h-2.5 rounded-full bg-amber-600" />
+                <span>Coffee Clash</span>
+              </button>
+            </div>
           </div>
         </div>
 
-        <div className="flex items-center justify-between text-xs text-neutral-500 dark:text-neutral-400 font-medium">
-          <span>{sku.saleUnitPrice}</span>
-          <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
-            <Check className="w-3.5 h-3.5" /> Free Pan-India Delivery
-          </span>
+        {/* Add to Bag Button */}
+        <div className="space-y-2.5 pt-1">
+          <button
+            onClick={() => onAddToCart(sku, selectedFlavor)}
+            className={`w-full py-3.5 rounded-full font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95 shadow-sm ${
+              isFeatured
+                ? 'bg-[#0A121C] text-white hover:bg-[#172436] dark:bg-[#4AD0EE] dark:text-[#0A121C] dark:hover:bg-[#6ad9f2]'
+                : 'bg-[#0A121C] text-white hover:bg-[#172436] dark:bg-white dark:text-[#0A121C] dark:hover:bg-slate-200'
+            }`}
+          >
+            <ShoppingBag className="w-4 h-4" />
+            <span>Add {selectedFlavor} to Bag — ₹{sku.salePrice}</span>
+          </button>
+
+          <div className="flex items-center justify-center gap-4 text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+            <span className="flex items-center gap-1">
+              <Check className="w-3.5 h-3.5 text-[#0E92B2] dark:text-[#4AD0EE]" />
+              Zero Sugar
+            </span>
+            <span>•</span>
+            <span>Dispatches in 2–3 weeks</span>
+          </div>
         </div>
-
-        <button
-          onClick={() => onAddToCart(sku, selectedFlavor)}
-          className={`w-full py-4 rounded-full font-bold text-xs uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer active:scale-95 shadow-md ${
-            isFeatured
-              ? 'bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200'
-              : 'bg-neutral-800 text-white hover:bg-neutral-700 dark:bg-white/15 dark:text-white dark:hover:bg-white/25 border border-transparent'
-          }`}
-        >
-          <ShoppingBag className="w-4 h-4" />
-          <span>ADD TO BAG • ₹{sku.salePrice}</span>
-        </button>
       </div>
-
     </div>
   );
 }
@@ -141,7 +154,6 @@ export default function ProductShowcase() {
       price: 229,
       salePrice: 195,
       strips: 5,
-      unitPrice: '₹45.80 / strip',
       saleUnitPrice: '₹39.00 / strip',
       badge: 'STARTER PACK',
       image: '/brand/kaffs-pack-5.png',
@@ -154,7 +166,6 @@ export default function ProductShowcase() {
       price: 399,
       salePrice: 339,
       strips: 10,
-      unitPrice: '₹39.90 / strip',
       saleUnitPrice: '₹33.90 / strip',
       badge: 'BEST VALUE',
       image: '/brand/kaffs-pack-10.png',
@@ -180,25 +191,24 @@ export default function ProductShowcase() {
   };
 
   return (
-    <section id="shop" className="py-20 sm:py-28 bg-[#FAFAFA] dark:bg-[#0B0D12] text-neutral-900 dark:text-neutral-100 border-t border-neutral-200/80 dark:border-white/[0.08] transition-colors duration-200">
-      <div className="max-w-5xl mx-auto px-6 sm:px-8 space-y-12">
-        
-        {/* Section Header */}
-        <div className="text-center space-y-3 max-w-xl mx-auto">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full bg-neutral-200/60 dark:bg-white/10 text-neutral-800 dark:text-neutral-200">
-            <span>🖤</span>
-            <span>Early Black Friday Deal — Flat 15% OFF</span>
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-neutral-900 dark:text-white">
-            Choose Your Pack
+    <section
+      id="shop"
+      className="scroll-mt-24 py-14 sm:py-20 px-4 sm:px-6 bg-[#F7F9FB] dark:bg-[#080D14] text-[#0A121C] dark:text-slate-100 border-t border-slate-200/80 dark:border-white/[0.08] transition-colors duration-200"
+    >
+      <div className="max-w-5xl mx-auto space-y-10">
+        <div className="text-center space-y-2.5 max-w-xl mx-auto">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#0E92B2] dark:text-[#4AD0EE]">
+            Early Black Friday • 15% OFF Applied Automatically
+          </span>
+          <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0A121C] dark:text-white">
+            Pick Your Pack & Flavor
           </h2>
-          <p className="text-sm text-neutral-600 dark:text-neutral-400">
-            15% discount applied automatically at checkout. Free shipping across India. Dispatches in 2–3 weeks.
+          <p className="text-sm text-slate-600 dark:text-slate-400">
+            Free delivery across India. Have a founder voucher? Apply it inside the bag.
           </p>
         </div>
 
-        {/* Two Product Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-stretch">
           {skus.map((sku) => (
             <ProductCard
               key={sku.id}
@@ -208,7 +218,6 @@ export default function ProductShowcase() {
             />
           ))}
         </div>
-
       </div>
     </section>
   );

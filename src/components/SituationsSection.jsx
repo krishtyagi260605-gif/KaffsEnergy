@@ -1,133 +1,106 @@
 import React from 'react';
-import { ArrowRight, Check } from './Icons';
+import { Briefcase, Car, Dumbbell, BookOpen, Check } from './Icons';
 
 export default function SituationsSection() {
   const situations = [
     {
       time: '3:15 PM',
-      tag: 'THE AFTERNOON WALL',
-      title: 'Back-to-back client calls, zero energy left.',
+      tag: 'Work & Calls',
+      title: 'Beat the afternoon wall before calls.',
       description:
-        'Cafeteria tea is sugary and causes a crash by 4 PM. Waiting 25 minutes for food delivery is too slow. One Cool Mint strip on your tongue melts in 30 seconds, giving you crisp focus and fresh breath before your camera turns on.',
-      benefit: 'Fresh breath + instant alertness in 3 minutes',
-      icon: '💼',
+        'Skip heavy milk tea or waiting 25 minutes for delivery coffee. One Cool Mint strip melts in 30 seconds for crisp focus and fresh breath.',
+      benefit: 'Fresh breath + clean alertness',
+      Icon: Briefcase,
     },
     {
       time: '11:45 PM',
-      tag: 'NIGHT HIGHWAY DRIVE',
-      title: 'Heavy eyelids and 40 kilometers still to go.',
+      tag: 'Highway Drives',
+      title: 'Stay sharp without roadside stops.',
       description:
-        'Sipping hot tea or juggling a takeaway cup at 90 km/h is dangerous. Slide out a moisture-sealed strip with one hand from your visor or pocket. Clean alertness without stopping at shady roadside dhabas.',
-      benefit: 'One-handed, spill-proof alertness on the road',
-      icon: '🚗',
+        'No juggling hot spillable cups at 90 km/h. Slide out one sealed strip with one hand from your car console or pocket.',
+      benefit: 'One-handed & spill-proof',
+      Icon: Car,
     },
     {
       time: '6:30 PM',
-      tag: 'CLEAN PRE-WORKOUT',
-      title: 'Ready to lift, without 500ml of water in your gut.',
+      tag: 'Gym & Workouts',
+      title: 'Lift heavy without water bloat.',
       description:
-        'Chugging a shaker bottle full of artificial pre-workout right before squats leads to acid reflux and stomach slosh. Two strips deliver 80mg caffeine + L-theanine directly into your bloodstream with zero liquid bloat.',
-      benefit: 'No stomach sloshing, zero jittery hands',
-      icon: '🏋️‍♂️',
+        'Chugging 500ml of sugary pre-workout before squats slows you down. Two strips give 80mg clean caffeine with zero liquid slosh.',
+      benefit: 'Zero stomach discomfort',
+      Icon: Dumbbell,
     },
     {
       time: '1:30 AM',
-      tag: 'DEEP WORK & EXAMS',
-      title: 'When your brain needs clarity, not heart-palpitations.',
+      tag: 'Study & Coding',
+      title: 'Deep focus with no racing heart.',
       description:
-        'Energy drinks give you 27g of sugar, racing heartbeats, and a brutal crash 90 minutes later. KAFF’S combines caffeine with calming L-theanine so your mind stays laser-focused, and you can still sleep when you finish.',
-      benefit: 'Clean mental drive with zero crash afterward',
-      icon: '🧠',
+        'Caffeine paired with 10mg L-Theanine delivers smooth, calm drive through late sprints — without a sugar crash afterward.',
+      benefit: 'Jitter-free, steady taper',
+      Icon: BookOpen,
     },
   ];
-
-  const scrollTo = (id) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
 
   return (
     <section
       id="situations"
-      className="py-20 sm:py-28 bg-white dark:bg-[#0E1017] text-neutral-900 dark:text-neutral-100 border-t border-neutral-200/80 dark:border-white/[0.08] transition-colors duration-200"
+      className="scroll-mt-24 py-14 sm:py-20 px-4 sm:px-6 bg-white dark:bg-[#0C121B] text-[#0A121C] dark:text-slate-100 border-t border-slate-200/80 dark:border-white/[0.08] transition-colors duration-200"
     >
-      <div className="max-w-6xl mx-auto px-6 sm:px-8 space-y-16">
-        
-        {/* Section Header */}
-        <div className="max-w-2xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-100 dark:bg-white/[0.06] text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-            <span>Built For Real Life</span>
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-neutral-900 dark:text-white leading-[1.1]">
-            Why carry a beverage when <br />
-            <span className="text-neutral-500 dark:text-neutral-400">
-              all you need is the focus?
+      <div className="max-w-6xl mx-auto space-y-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="space-y-2 max-w-xl">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0E92B2] dark:text-[#4AD0EE]">
+              Built For Daily Life
             </span>
-          </h2>
-          <p className="text-base text-neutral-600 dark:text-neutral-300 leading-relaxed">
-            We love coffee, but hot cups, yellow teeth stains, spilled drinks in cars, and sugar-loaded energy cans don't work in fast moments.
+            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0A121C] dark:text-white leading-tight">
+              All the focus of coffee, without carrying a cup.
+            </h2>
+          </div>
+          <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md">
+            Keep a slim box in your pocket, wallet, or glovebox for any moment your energy dips.
           </p>
         </div>
 
-        {/* 4 Life Scenarios Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-          {situations.map((item, idx) => (
-            <div
-              key={idx}
-              className="p-7 sm:p-8 rounded-3xl bg-[#F9FAFB] dark:bg-[#131620] border border-neutral-200/80 dark:border-white/[0.08] shadow-[0_2px_12px_rgba(0,0,0,0.02)] hover:border-neutral-400 dark:hover:border-white/20 transition-all flex flex-col justify-between space-y-6"
-            >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <span className="text-2xl">{item.icon}</span>
-                    <span className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-                      {item.tag}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {situations.map((item, idx) => {
+            const Icon = item.Icon;
+            return (
+              <div
+                key={idx}
+                className="p-6 rounded-2xl bg-[#F7F9FB] dark:bg-[#111924] border border-slate-200/80 dark:border-white/[0.08] hover:border-[#0E92B2]/40 dark:hover:border-[#4AD0EE]/40 transition-all flex flex-col justify-between space-y-5"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="w-9 h-9 rounded-xl bg-white dark:bg-white/[0.06] border border-slate-200 dark:border-white/10 flex items-center justify-center text-[#0E92B2] dark:text-[#4AD0EE]">
+                      <Icon className="w-4 h-4" />
+                    </div>
+                    <span className="text-[11px] font-mono font-semibold text-slate-500 dark:text-slate-400">
+                      {item.time}
                     </span>
                   </div>
-                  <span className="text-xs font-mono font-semibold px-2.5 py-1 rounded-full bg-neutral-200/60 dark:bg-white/10 text-neutral-700 dark:text-neutral-300">
-                    {item.time}
-                  </span>
+
+                  <div>
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">
+                      {item.tag}
+                    </div>
+                    <h3 className="text-base font-bold text-[#0A121C] dark:text-white leading-snug">
+                      {item.title}
+                    </h3>
+                  </div>
+
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {item.description}
+                  </p>
                 </div>
 
-                <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 dark:text-white leading-snug">
-                  {item.title}
-                </h3>
-
-                <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed font-normal">
-                  {item.description}
-                </p>
-              </div>
-
-              <div className="pt-4 border-t border-neutral-200/60 dark:border-white/[0.06] flex items-center justify-between text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-                <span className="flex items-center gap-1.5">
-                  <Check className="w-3.5 h-3.5" />
+                <div className="pt-3 border-t border-slate-200/70 dark:border-white/[0.06] flex items-center gap-1.5 text-[11px] font-semibold text-[#0C8BA8] dark:text-[#4AD0EE]">
+                  <Check className="w-3.5 h-3.5 shrink-0" />
                   <span>{item.benefit}</span>
-                </span>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
-
-        {/* Quick CTA Bottom */}
-        <div className="p-8 rounded-3xl bg-neutral-900 text-white dark:bg-[#181C26] dark:border dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="space-y-1 text-center sm:text-left">
-            <h4 className="text-lg font-bold text-white">
-              Try KAFF'S Energy with Early Black Friday Pricing
-            </h4>
-            <p className="text-xs text-neutral-400">
-              Starter Pack of 5 from just ₹195 (was ₹229). Free delivery across all Indian PIN codes.
-            </p>
-          </div>
-
-          <button
-            onClick={() => scrollTo('shop')}
-            className="px-7 py-3.5 rounded-full font-bold text-xs uppercase tracking-wider bg-white text-neutral-950 hover:bg-neutral-200 transition-all flex items-center gap-2 shrink-0 cursor-pointer shadow-md active:scale-95"
-          >
-            <span>CHOOSE YOUR PACK</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
-        </div>
-
       </div>
     </section>
   );

@@ -6,80 +6,68 @@ export default function HowItWorks() {
       num: '01',
       title: 'Slide Out',
       timing: 'Instant',
-      description: 'Slide out a single moisture-sealed strip from the pocket carton. Paper-flat, fits anywhere.',
-      icon: '📂',
+      description: 'Pull a single sealed strip from the slim pocket box. Thin as paper, fits anywhere.',
     },
     {
       num: '02',
       title: 'Place on Tongue',
-      timing: '1 Second',
-      description: 'Place the strip flat on your tongue. No water, no glass, no shaker bottle needed.',
-      icon: '👅',
+      timing: '1 Sec',
+      description: 'Lay it flat on your tongue. Zero water, shaker bottle, or coffee machine needed.',
     },
     {
       num: '03',
-      title: 'Dissolves Smoothly',
-      timing: '30 Seconds',
-      description: 'Melts on contact with your tongue in 30s, releasing crisp Cool Mint or roasted Coffee Clash flavor.',
-      icon: '⚡',
+      title: 'Dissolves Cleanly',
+      timing: '30 Sec',
+      description: 'Melts cleanly in 30 seconds in Cool Mint or Coffee Clash flavor with zero sticky grit.',
     },
     {
       num: '04',
       title: 'Feel the Clarity',
-      timing: '3–5 Minutes',
-      description: 'Absorbs through your mouth directly into the bloodstream for smooth, jitter-free alertness.',
-      icon: '🎯',
+      timing: '3–5 Min',
+      description: 'Absorbs rapidly through your mouth for smooth alertness without an energy drink crash.',
     },
   ];
 
   return (
-    <section id="how-it-works" className="py-20 sm:py-28 bg-white dark:bg-[#0E1017] text-neutral-900 dark:text-neutral-100 border-t border-neutral-200/80 dark:border-white/[0.08] transition-colors duration-200">
-      <div className="max-w-6xl mx-auto px-6 sm:px-8 space-y-14">
-        
-        {/* Section Header */}
-        <div className="max-w-xl space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-100 dark:bg-white/[0.06] text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-            <span>Simple & Fast</span>
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-neutral-900 dark:text-white leading-[1.1]">
-            Clean caffeine in 4 steps. <br />
-            <span className="text-neutral-500 dark:text-neutral-400">Zero water required.</span>
+    <section
+      id="how-it-works"
+      className="scroll-mt-24 py-14 sm:py-20 px-4 sm:px-6 bg-[#F7F9FB] dark:bg-[#080D14] text-[#0A121C] dark:text-slate-100 border-t border-slate-200/80 dark:border-white/[0.08] transition-colors duration-200"
+    >
+      <div className="max-w-6xl mx-auto space-y-10">
+        <div className="max-w-xl space-y-2">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#0E92B2] dark:text-[#4AD0EE]">
+            How It Works
+          </span>
+          <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0A121C] dark:text-white leading-tight">
+            Clean energy in 4 simple steps.
           </h2>
-          <p className="text-base text-neutral-600 dark:text-neutral-300 leading-relaxed">
-            Designed for busy moments when you can't carry a drink or wait 45 minutes for stomach digestion.
-          </p>
         </div>
 
-        {/* 4 Step Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {steps.map((s) => (
             <div
               key={s.num}
-              className="p-6 rounded-3xl bg-[#F9FAFB] dark:bg-[#131620] border border-neutral-200/80 dark:border-white/[0.08] shadow-[0_2px_8px_rgba(0,0,0,0.02)] hover:border-neutral-400 dark:hover:border-white/20 transition-all space-y-4"
+              className="p-6 rounded-2xl bg-white dark:bg-[#0F1722] border border-slate-200/80 dark:border-white/[0.08] space-y-3"
             >
               <div className="flex items-center justify-between">
-                <span className="text-3xl">{s.icon}</span>
-                <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-full bg-neutral-200 dark:bg-white/10 text-neutral-700 dark:text-neutral-300">
+                <span className="text-xs font-black px-2.5 py-1 rounded-lg bg-[#4AD0EE]/15 text-[#097B96] dark:text-[#4AD0EE]">
+                  {s.num}
+                </span>
+                <span className="text-[11px] font-mono font-semibold text-slate-500 dark:text-slate-400">
                   {s.timing}
                 </span>
               </div>
 
-              <div className="space-y-1.5 pt-2">
-                <div className="text-xs font-bold text-neutral-400 dark:text-neutral-500 uppercase tracking-wider">
-                  Step {s.num}
-                </div>
-                <h3 className="text-xl font-bold text-neutral-900 dark:text-white">
-                  {s.title}
-                </h3>
-              </div>
+              <h3 className="text-base font-bold text-[#0A121C] dark:text-white pt-1">
+                {s.title}
+              </h3>
 
-              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed font-normal">
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                 {s.description}
               </p>
             </div>
           ))}
         </div>
-
       </div>
     </section>
   );

@@ -1,88 +1,76 @@
 import React from 'react';
+import { ShieldCheck } from './Icons';
 
 export default function ProductFeature() {
   const nutritionFacts = [
-    { name: 'Caffeine', amount: '40mg', rda: 'Pure Alertness' },
-    { name: 'L-Theanine', amount: '10mg', rda: 'Smooth, Jitter-Free Focus' },
-    { name: 'Vitamin B6', amount: '1mg', rda: '52.6% RDA (Cognitive Drive)' },
-    { name: 'Vitamin B12', amount: '1mcg', rda: '45.5% RDA (Cellular Energy)' },
-    { name: 'Sugar', amount: '0g', rda: 'Zero Calorie Crash' },
+    { name: 'Caffeine', amount: '40mg', note: 'Clean alertness' },
+    { name: 'L-Theanine', amount: '10mg', note: 'Smooth, jitter-free focus' },
+    { name: 'Vitamin B6', amount: '1mg', note: '52.6% RDA' },
+    { name: 'Vitamin B12', amount: '1mcg', note: '45.5% RDA' },
+    { name: 'Sugar', amount: '0g', note: 'Zero calorie crash' },
   ];
 
   return (
-    <section id="specifications" className="py-20 sm:py-28 bg-white dark:bg-[#0E1017] text-neutral-900 dark:text-neutral-100 border-t border-neutral-200/80 dark:border-white/[0.08] transition-colors duration-200">
-      <div className="max-w-6xl mx-auto px-6 sm:px-8">
-        
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          
-          {/* Left: Product Packaging Visual */}
-          <div className="lg:col-span-5 flex items-center justify-center">
-            <div className="relative w-full max-w-sm p-6 rounded-3xl bg-neutral-50 dark:bg-[#131620] border border-neutral-200/90 dark:border-white/10 shadow-sm flex flex-col items-center">
-              <img
-                src="/brand/kaffs-pack-10.png"
-                alt="KAFF'S Energy 40mg Caffeine Strip Box"
-                className="w-full max-w-[260px] h-auto object-contain filter drop-shadow-md hover:scale-102 transition-transform duration-500"
-                loading="lazy"
-              />
+    <section
+      id="specifications"
+      className="scroll-mt-24 py-14 sm:py-20 px-4 sm:px-6 bg-[#F7F9FB] dark:bg-[#080D14] text-[#0A121C] dark:text-slate-100 border-t border-slate-200/80 dark:border-white/[0.08] transition-colors duration-200"
+    >
+      <div className="max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left: Clean Obsidian Packaging Preview */}
+          <div className="lg:col-span-5">
+            <div className="rounded-3xl bg-[#04070C] border border-slate-200/80 dark:border-white/10 overflow-hidden shadow-lg">
+              <div className="relative h-72 sm:h-80 w-full flex items-center justify-center overflow-hidden bg-[#030509]">
+                <img
+                  src="/brand/kaffs-pack-10.png"
+                  alt="KAFF'S Energy Packaging Label Specs"
+                  className="w-full h-full object-contain scale-[1.04] translate-y-1"
+                  loading="lazy"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#04070C] via-transparent to-[#04070C]/35" />
+                <div className="pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-[#04070C] to-transparent" />
+              </div>
 
-              <div className="w-full pt-4 mt-4 border-t border-neutral-200 dark:border-white/10 flex items-center justify-between text-xs text-neutral-500 dark:text-neutral-400">
-                <span>FSSAI Lic. 11220302000169</span>
-                <span className="font-semibold text-neutral-700 dark:text-neutral-300">GMP Certified</span>
+              <div className="px-5 py-3.5 bg-[#091119] border-t border-white/10 flex items-center justify-between text-[11px] text-slate-300">
+                <span className="flex items-center gap-1.5 font-medium">
+                  <ShieldCheck className="w-4 h-4 text-[#4AD0EE]" />
+                  FSSAI Lic. 11220302000169
+                </span>
+                <span className="font-bold text-[#4AD0EE]">GMP Certified</span>
               </div>
             </div>
           </div>
 
-          {/* Right: Clean Formulation Copy & Nutrition Breakdown */}
+          {/* Right: Packaging Nutrition Facts */}
           <div className="lg:col-span-7 space-y-6">
-            
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-100 dark:bg-white/[0.06] text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-                <span>Authentic Formulation Facts</span>
-              </div>
-              <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-neutral-900 dark:text-white leading-[1.1]">
-                Bioactive nootropics. <br />
-                <span className="text-neutral-500 dark:text-neutral-400">
-                  Zero fillers or sugar.
-                </span>
+              <span className="text-xs font-bold uppercase tracking-wider text-[#0E92B2] dark:text-[#4AD0EE]">
+                Inside Every Strip
+              </span>
+              <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0A121C] dark:text-white leading-tight">
+                Balanced formula printed right on the box.
               </h2>
-              <p className="text-base text-neutral-600 dark:text-neutral-300 leading-relaxed">
-                Formulated to deliver steady alertness without the heart-flutter or afternoon crash. Directly from the packaging label:
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Simple active ingredients engineered to boost Energy, Focus, Mind, and Endurance cleanly without fillers or sugar.
               </p>
             </div>
 
-            {/* Packaging Benefits Pillars */}
-            <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
-              <span className="px-3.5 py-1.5 rounded-full bg-neutral-100 dark:bg-white/[0.06] text-neutral-800 dark:text-neutral-200 font-semibold border border-neutral-200 dark:border-white/10">
-                ⚡ ENERGY
-              </span>
-              <span className="px-3.5 py-1.5 rounded-full bg-neutral-100 dark:bg-white/[0.06] text-neutral-800 dark:text-neutral-200 font-semibold border border-neutral-200 dark:border-white/10">
-                🎯 FOCUS
-              </span>
-              <span className="px-3.5 py-1.5 rounded-full bg-neutral-100 dark:bg-white/[0.06] text-neutral-800 dark:text-neutral-200 font-semibold border border-neutral-200 dark:border-white/10">
-                🧠 MIND
-              </span>
-              <span className="px-3.5 py-1.5 rounded-full bg-neutral-100 dark:bg-white/[0.06] text-neutral-800 dark:text-neutral-200 font-semibold border border-neutral-200 dark:border-white/10">
-                🏃 ENDURANCE
-              </span>
-            </div>
-
-            {/* Nutrition Breakdown Card */}
-            <div className="rounded-2xl border border-neutral-200 dark:border-white/10 overflow-hidden bg-neutral-50/50 dark:bg-[#131620]">
-              <div className="p-3.5 bg-neutral-100 dark:bg-white/5 border-b border-neutral-200 dark:border-white/10 font-bold text-xs uppercase tracking-wide text-neutral-700 dark:text-neutral-300">
+            <div className="rounded-2xl border border-slate-200 dark:border-white/10 overflow-hidden bg-white dark:bg-[#0F1722]">
+              <div className="px-4 py-3 bg-slate-50 dark:bg-white/[0.04] border-b border-slate-200 dark:border-white/10 font-bold text-xs uppercase tracking-wide text-slate-600 dark:text-slate-300">
                 Nutritional Facts (Per Strip)
               </div>
-              <div className="divide-y divide-neutral-200/60 dark:divide-white/[0.05] text-xs">
+              <div className="divide-y divide-slate-100 dark:divide-white/[0.05] text-xs">
                 {nutritionFacts.map((row, i) => (
-                  <div key={i} className="p-3.5 flex items-center justify-between">
-                    <span className="font-semibold text-neutral-800 dark:text-neutral-200">
+                  <div key={i} className="px-4 py-3 flex items-center justify-between">
+                    <span className="font-semibold text-[#0A121C] dark:text-slate-200">
                       {row.name}
                     </span>
                     <div className="flex items-center gap-3">
-                      <span className="font-bold text-neutral-900 dark:text-white">
+                      <span className="font-extrabold text-[#0A121C] dark:text-white">
                         {row.amount}
                       </span>
-                      <span className="text-[11px] text-neutral-500 dark:text-neutral-400 font-medium">
-                        ({row.rda})
+                      <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                        {row.note}
                       </span>
                     </div>
                   </div>
@@ -90,20 +78,14 @@ export default function ProductFeature() {
               </div>
             </div>
 
-            {/* Usage Instructions from Box */}
-            <div className="p-4 rounded-2xl bg-neutral-100/60 dark:bg-white/[0.04] border border-neutral-200 dark:border-white/10 text-xs text-neutral-600 dark:text-neutral-300 space-y-1">
-              <span className="font-bold text-neutral-900 dark:text-white block">
-                Official Packaging Directions:
-              </span>
-              <p>
-                "Place one strip on tongue. Dissolves in 30s. Not recommended for children, pregnant or lactating women."
-              </p>
+            <div className="p-4 rounded-2xl bg-white dark:bg-[#0F1722] border border-slate-200 dark:border-white/10 text-xs text-slate-600 dark:text-slate-300">
+              <span className="font-bold text-[#0A121C] dark:text-white">
+                Directions:
+              </span>{' '}
+              Place one strip on tongue. Dissolves in 30 seconds. Not recommended for children, pregnant or lactating women.
             </div>
-
           </div>
-
         </div>
-
       </div>
     </section>
   );

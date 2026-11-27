@@ -8,34 +8,27 @@ export default function BrandClosing() {
   };
 
   return (
-    <section className="py-24 sm:py-36 bg-white dark:bg-[#0E1017] border-t border-neutral-200/80 dark:border-white/[0.08] relative overflow-hidden text-center transition-colors duration-200">
-      <div className="max-w-3xl mx-auto px-6 sm:px-8 space-y-6">
-        
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-100 dark:bg-white/[0.06] text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-          <span>Batch 001 Allocation Live</span>
+    <section className="py-12 sm:py-16 px-4 sm:px-6 bg-[#080D14] text-white border-t border-white/10">
+      <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+        <div className="space-y-1.5">
+          <div className="text-xs font-bold uppercase tracking-wider text-[#4AD0EE]">
+            Batch 001 • 15% Early Black Friday OFF
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            Ready to carry focus in your pocket?
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-400">
+            Pack of 5 from ₹195 • Pack of 10 from ₹339 • Free delivery across India.
+          </p>
         </div>
 
-        <h2 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-neutral-900 dark:text-white leading-[1.08]">
-          Focus that moves as fast <br />
-          <span className="text-neutral-500 dark:text-neutral-400">
-            as the rest of your life.
-          </span>
-        </h2>
-
-        <p className="text-base text-neutral-600 dark:text-neutral-300 max-w-lg mx-auto font-normal">
-          Keep a pack in your wallet, car, or gym bag. Clean energy whenever you need it most.
-        </p>
-
-        <div className="pt-4">
-          <button
-            onClick={scrollToShop}
-            className="px-8 sm:px-10 py-4 sm:py-4.5 rounded-full bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 font-bold text-xs uppercase tracking-wider transition-all inline-flex items-center gap-2.5 shadow-xl active:scale-95 cursor-pointer"
-          >
-            <span>CLAIM EARLY BLACK FRIDAY • FROM ₹195</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
-        </div>
-
+        <button
+          onClick={scrollToShop}
+          className="px-7 py-3.5 rounded-full bg-[#4AD0EE] text-[#0A121C] hover:bg-[#6ad9f2] font-bold text-xs uppercase tracking-wider transition-all inline-flex items-center gap-2 shrink-0 cursor-pointer active:scale-95 shadow-lg"
+        >
+          <span>Shop Packs Now</span>
+          <ArrowRight className="w-3.5 h-3.5" />
+        </button>
       </div>
     </section>
   );

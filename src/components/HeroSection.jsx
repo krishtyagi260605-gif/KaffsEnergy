@@ -1,166 +1,183 @@
-import React from 'react';
-import { ArrowRight, Star, Check } from './Icons';
+import React, { useState } from 'react';
+import { useCart } from '../context/CartContext';
+import { ArrowRight, Star, Check, ShoppingBag } from './Icons';
 
 export default function HeroSection() {
+  const { addToCart, setIsCartOpen } = useCart();
+  const [heroFlavor, setHeroFlavor] = useState('Cool Mint');
+
   const scrollTo = (id) => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
-  return (
-    <section className="relative pt-32 sm:pt-40 pb-16 sm:pb-24 px-6 sm:px-8 bg-[#FAFAFA] dark:bg-[#0B0D12] text-neutral-900 dark:text-neutral-100 border-b border-neutral-200/80 dark:border-white/[0.08] transition-colors duration-200 overflow-hidden">
-      
-      {/* Subtle Warm Background Glow (Soft & Natural, Not Laser Cyberpunk) */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-amber-500/[0.03] dark:bg-cyan-500/[0.03] rounded-full blur-[140px] pointer-events-none" />
+  const handleQuickAdd = () => {
+    addToCart(
+      {
+        id: 'kaffs-5',
+        name: "KAFF'S energy",
+        caffeine: '40mg',
+        badge: 'STARTER PACK',
+        color: heroFlavor === 'Coffee Clash' ? 'amber' : 'cyan',
+      },
+      5,
+      heroFlavor,
+      229
+    );
+    setIsCartOpen(true);
+  };
 
-      <div className="max-w-6xl mx-auto relative z-10">
-        
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-          
-          {/* Left Column: Emotion, Relatable Problem, Clear CTA */}
-          <div className="lg:col-span-7 space-y-6 sm:space-y-8 text-center sm:text-left">
-            
-            {/* Sale & Batch Badges */}
-            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 text-xs font-semibold shadow-xs">
-                <span>🖤</span>
-                <span>Early Black Friday: Flat 15% OFF</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neutral-100 dark:bg-white/[0.08] text-neutral-700 dark:text-neutral-300 text-xs font-medium border border-neutral-200 dark:border-white/10">
-                <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                <span>Batch 001 Live • Free Delivery</span>
-              </span>
+  return (
+    <section className="pt-28 sm:pt-32 pb-14 sm:pb-20 px-4 sm:px-6 bg-[#F7F9FB] dark:bg-[#080D14] text-[#0A121C] dark:text-slate-100 transition-colors duration-200">
+      <div className="max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left: Emotional Value Prop & Direct Purchase */}
+          <div className="lg:col-span-6 space-y-6 text-center lg:text-left">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-white/[0.07] border border-slate-200 dark:border-white/10 text-xs font-semibold text-slate-700 dark:text-slate-200 shadow-2xs">
+              <span className="w-2 h-2 rounded-full bg-[#16A3C4] dark:bg-[#4AD0EE]" />
+              <span>Early Black Friday — 15% OFF Live</span>
             </div>
 
-            {/* Human Emotional Headline */}
-            <div className="space-y-3">
-              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-neutral-900 dark:text-white leading-[1.05]">
-                Instant energy for moments you <br className="hidden sm:inline" />
-                <span className="text-neutral-500 dark:text-neutral-400">
-                  can't wait for coffee.
+            <div className="space-y-4">
+              <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight text-[#0A121C] dark:text-white leading-[1.08]">
+                Clean energy for moments{' '}
+                <span className="text-[#0E92B2] dark:text-[#4AD0EE]">
+                  coffee is too slow.
                 </span>
               </h1>
-              <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-300 max-w-xl leading-relaxed mx-auto sm:mx-0">
-                No cups to spill in traffic. No 3 PM sugar crashes. No heavy cans in your bag. Just one refreshing micro-strip that dissolves on your tongue in 30 seconds for 40mg of clean, calm focus.
+              <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal">
+                No hot cups to spill, no heavy sugary cans. Place one thin micro-strip on your tongue — dissolves cleanly in 30 seconds for calm, steady focus anywhere.
               </p>
             </div>
 
-            {/* Life Scenarios Chips */}
-            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1 text-xs font-medium text-neutral-600 dark:text-neutral-300">
-              <span className="px-3 py-1 rounded-full bg-neutral-100 dark:bg-white/[0.06] border border-neutral-200/70 dark:border-white/10">
-                ⚡ 3 PM Desk Slump
+            {/* Key Quick Specs Pill Row */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs font-semibold text-slate-600 dark:text-slate-300">
+              <span className="inline-flex items-center gap-1.5">
+                <Check className="w-4 h-4 text-[#0E92B2] dark:text-[#4AD0EE]" />
+                40mg Caffeine + L-Theanine
               </span>
-              <span className="px-3 py-1 rounded-full bg-neutral-100 dark:bg-white/[0.06] border border-neutral-200/70 dark:border-white/10">
-                🚗 Night Expressway Drives
+              <span className="inline-flex items-center gap-1.5">
+                <Check className="w-4 h-4 text-[#0E92B2] dark:text-[#4AD0EE]" />
+                Zero Sugar & Zero Bloat
               </span>
-              <span className="px-3 py-1 rounded-full bg-neutral-100 dark:bg-white/[0.06] border border-neutral-200/70 dark:border-white/10">
-                🏋️‍♂️ Pre-Workout
-              </span>
-              <span className="px-3 py-1 rounded-full bg-neutral-100 dark:bg-white/[0.06] border border-neutral-200/70 dark:border-white/10">
-                📚 Midnight Study
+              <span className="inline-flex items-center gap-1.5">
+                <Check className="w-4 h-4 text-[#0E92B2] dark:text-[#4AD0EE]" />
+                Free Delivery
               </span>
             </div>
 
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-3 pt-2">
+            {/* Action Buttons */}
+            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
               <button
                 onClick={() => scrollTo('shop')}
-                className="w-full sm:w-auto px-8 py-4 rounded-full bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 font-bold text-xs uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-2 shadow-lg active:scale-95 cursor-pointer"
+                className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#0A121C] text-white hover:bg-[#172436] dark:bg-[#4AD0EE] dark:text-[#0A121C] dark:hover:bg-[#6ad9f2] font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-md active:scale-95 cursor-pointer"
               >
-                <span>CLAIM 15% OFF • FROM ₹195</span>
+                <span>Choose Pack • From ₹195</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
               <button
-                onClick={() => scrollTo('reviews')}
-                className="w-full sm:w-auto px-6 py-4 rounded-full bg-neutral-100 hover:bg-neutral-200 dark:bg-white/[0.06] dark:hover:bg-white/10 text-neutral-800 dark:text-neutral-200 font-semibold text-xs tracking-wide transition-all border border-neutral-200 dark:border-white/10 cursor-pointer flex items-center justify-center gap-1.5"
+                onClick={handleQuickAdd}
+                className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-white hover:bg-slate-100 dark:bg-white/[0.06] dark:hover:bg-white/10 text-[#0A121C] dark:text-white font-semibold text-xs border border-slate-200 dark:border-white/15 transition-all cursor-pointer flex items-center justify-center gap-2"
               >
-                <span>Read 21 Reviews</span>
-                <span className="text-amber-500 font-bold">★ 4.9</span>
+                <ShoppingBag className="w-3.5 h-3.5 text-[#0E92B2] dark:text-[#4AD0EE]" />
+                <span>Quick Add 5-Pack ({heroFlavor})</span>
               </button>
             </div>
 
-            {/* Verified Backer Social Proof Bar */}
-            <div className="flex items-center justify-center sm:justify-start gap-3 pt-1 text-xs text-neutral-500 dark:text-neutral-400">
-              <div className="flex items-center text-amber-400">
+            {/* Social Proof Row */}
+            <div className="flex items-center justify-center lg:justify-start gap-2.5 pt-1 text-xs text-slate-500 dark:text-slate-400">
+              <div className="flex items-center gap-0.5 text-amber-400">
                 {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                  <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
                 ))}
               </div>
-              <span className="font-semibold text-neutral-800 dark:text-neutral-200">
-                4.9 / 5.0
-              </span>
+              <button
+                onClick={() => scrollTo('reviews')}
+                className="font-semibold text-[#0A121C] dark:text-slate-200 hover:underline cursor-pointer"
+              >
+                4.9 / 5 Average Rating
+              </button>
               <span>•</span>
-              <span>21 verified Indian buyers</span>
-              <span>•</span>
-              <span className="text-emerald-600 dark:text-emerald-400 font-medium">Free Delivery</span>
+              <span>FSSAI Certified</span>
             </div>
-
           </div>
 
-          {/* Right Column: Clean, Elegant Product Showcase Card */}
-          <div className="lg:col-span-5 flex items-center justify-center">
-            <div className="relative w-full max-w-sm p-7 rounded-3xl bg-white dark:bg-[#13161F] border border-neutral-200/90 dark:border-white/10 shadow-[0_10px_35px_rgba(0,0,0,0.05)] transition-all">
-              
-              {/* Product Badge */}
-              <div className="flex items-center justify-between pb-4 border-b border-neutral-100 dark:border-white/5 text-xs font-semibold">
-                <span className="text-neutral-500 dark:text-neutral-400">
-                  Starter Pack or Best Value 10-Pack
-                </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 font-bold text-[10.5px]">
-                  15% OFF NOW
-                </span>
-              </div>
-
-              {/* Product Visual */}
-              <div className="py-6 flex items-center justify-center">
+          {/* Right: Packaging Studio Showcase (Matched Seamlessly to Dark Packaging Photos) */}
+          <div className="lg:col-span-6">
+            <div className="rounded-3xl bg-[#04070C] border border-slate-200/80 dark:border-white/10 shadow-xl overflow-hidden">
+              {/* Studio Product Photo Frame */}
+              <div className="relative h-72 sm:h-96 w-full flex items-center justify-center overflow-hidden bg-[#030509]">
                 <img
-                  src="/brand/kaffs-pack-10.png"
-                  alt="KAFF'S Energy Oral Caffeine Strip Pack"
-                  className="w-48 sm:w-56 h-auto object-contain drop-shadow-xl hover:scale-105 transition-transform duration-500"
+                  key={heroFlavor}
+                  src={
+                    heroFlavor === 'Coffee Clash'
+                      ? '/brand/kaffs-pack-10-coffee.jpg'
+                      : '/brand/kaffs-pack-10.png'
+                  }
+                  alt={`KAFF'S Energy ${heroFlavor} Packaging`}
+                  className={`w-full h-full object-contain transition-transform duration-500 hover:scale-[1.03] ${
+                    heroFlavor === 'Cool Mint' ? 'scale-[1.06] translate-y-2' : ''
+                  }`}
                 />
-              </div>
+                {/* Soft edge fade to match #030509 seamlessly so no cropped edges ever show */}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#04070C] via-transparent to-[#04070C]/40" />
+                <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-[#04070C] to-transparent" />
+                <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#04070C] to-transparent" />
 
-              {/* Flavor & Features Mini Strip */}
-              <div className="space-y-3 pt-4 border-t border-neutral-100 dark:border-white/5">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-neutral-900 dark:text-white">
-                    Available in 2 Fresh Flavors
+                {/* Top Overlay Spec Tag */}
+                <div className="absolute top-4 left-4 right-4 flex items-center justify-between text-[11px] font-semibold">
+                  <span className="px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-md text-white border border-white/15">
+                    40mg Caffeine • 10 Strips
                   </span>
-                  <span className="text-[11px] text-neutral-500">
-                    40mg Caffeine / strip
+                  <span className="px-2.5 py-1 rounded-full bg-[#4AD0EE] text-[#0A121C] font-bold">
+                    Save 15% Now
                   </span>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2 text-xs">
-                  <div className="p-2.5 rounded-xl bg-neutral-50 dark:bg-white/[0.04] border border-neutral-200/80 dark:border-white/5 text-center">
-                    <span className="font-bold block text-neutral-800 dark:text-neutral-200">❄️ Cool Mint</span>
-                    <span className="text-[10px] text-neutral-500">Crisp peppermint</span>
-                  </div>
-                  <div className="p-2.5 rounded-xl bg-neutral-50 dark:bg-white/[0.04] border border-neutral-200/80 dark:border-white/5 text-center">
-                    <span className="font-bold block text-neutral-800 dark:text-neutral-200">☕ Coffee Clash</span>
-                    <span className="text-[10px] text-neutral-500">Dark roast espresso</span>
-                  </div>
-                </div>
-
-                <div className="pt-2 flex items-center justify-between text-[11px] text-neutral-500 dark:text-neutral-400 font-medium">
-                  <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
-                    <Check className="w-3.5 h-3.5" /> Dissolves in 30s
-                  </span>
-                  <span>•</span>
-                  <span>0 Sugar • 0 Calories</span>
-                  <span>•</span>
-                  <span>FSSAI Certified</span>
                 </div>
               </div>
 
+              {/* Interactive Flavor Switcher Bar Matching Packaging Accents */}
+              <div className="p-4 sm:p-5 bg-[#091119] border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div className="text-center sm:text-left">
+                  <div className="text-xs font-bold text-white">Preview Packaging Flavor</div>
+                  <div className="text-[11px] text-slate-400">
+                    {heroFlavor === 'Cool Mint'
+                      ? 'Icy peppermint finish • Fresh breath'
+                      : 'Roasted dark espresso notes • Zero crash'}
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-1.5 bg-white/[0.06] p-1 rounded-full border border-white/10">
+                  <button
+                    type="button"
+                    onClick={() => setHeroFlavor('Cool Mint')}
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                      heroFlavor === 'Cool Mint'
+                        ? 'bg-[#4AD0EE] text-[#0A121C] font-bold'
+                        : 'text-slate-300 hover:text-white'
+                    }`}
+                  >
+                    <span className="w-2 h-2 rounded-full bg-current opacity-80" />
+                    Cool Mint
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setHeroFlavor('Coffee Clash')}
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                      heroFlavor === 'Coffee Clash'
+                        ? 'bg-amber-400 text-[#0A121C] font-bold'
+                        : 'text-slate-300 hover:text-white'
+                    }`}
+                  >
+                    <span className="w-2 h-2 rounded-full bg-current opacity-80" />
+                    Coffee Clash
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
-
         </div>
-
       </div>
-
     </section>
   );
 }

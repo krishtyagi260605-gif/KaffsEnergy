@@ -56,48 +56,21 @@ export default function App() {
   return (
     <ThemeProvider>
       <CartProvider>
-        <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#0B0D12] text-neutral-900 dark:text-neutral-100 font-sans selection:bg-neutral-900 selection:text-white dark:selection:bg-white dark:selection:text-black transition-colors duration-200">
-          
-          {/* Navigation Bar with Light/Dark/System Theme Toggle & Cart */}
+        <div className="min-h-screen bg-[#F7F9FB] dark:bg-[#080D14] text-[#0A121C] dark:text-slate-100 font-sans selection:bg-[#4AD0EE] selection:text-[#0A121C] transition-colors duration-200">
           <Navbar />
-
-          {/* 01 — Hero (Top Emotion: Why Buy, 30s Dissolve, Relatable Hook, 4.9 Rating) */}
           <HeroSection />
-
-          {/* 02 — Everyday Situations (3 PM Slump, Highway Drives, Pre-Workout, Deep Work) */}
           <SituationsSection />
-
-          {/* 03 — Shop Early Black Friday (5-Pack ₹195, 10-Pack ₹339 — 15% OFF) */}
           <ProductShowcase />
-
-          {/* 04 — Verified Customer Reviews (21 Reviews, 4.9 Rating, Interactive Review Modal) */}
           <ReviewsSection />
-
-          {/* 05 — How It Works (Slide Out, Place on Tongue, 30s Dissolve, Clean Focus) */}
           <HowItWorks />
-
-          {/* 06 — Real-World Comparison (KAFF'S vs Energy Drinks vs Cafe Coffee) */}
           <ComparisonSection />
-
-          {/* 07 — Product Specifications Downward (Packaging Nutrition Breakdown & Nootropics) */}
           <ProductFeature />
-
-          {/* 08 — Frequently Asked Questions */}
           <FAQSection />
-
-          {/* 09 — Final Human Brand Closing */}
           <BrandClosing />
-
-          {/* 10 — Clean Footer with Legal Policies & FSSAI Licensing */}
           <Footer />
-
-          {/* Mobile Floating Quick-Buy Bar */}
           <MobileStickyBar />
-
-          {/* E-Commerce Drawer & Checkout Modals (Cashfree + founder001 Free Pass) */}
           <CartDrawer />
           <CheckoutModal />
-
         </div>
       </CartProvider>
     </ThemeProvider>
