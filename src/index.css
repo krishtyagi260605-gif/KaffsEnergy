@@ -26,72 +26,154 @@
   }
 }
 
-/* Lively yet subtle product showcase motion */
-@keyframes kaffs-float {
+/* Expressive 3D Hero Packaging Showcase Animations (GPU-only) */
+@keyframes kaffs-levitate {
   0%, 100% {
-    transform: translate3d(0, 0px, 0) rotate(-0.5deg);
+    transform: perspective(1000px) translate3d(0, 6px, 0) rotateY(-8deg) rotateX(2deg) rotateZ(-1.4deg) scale(1);
   }
   50% {
-    transform: translate3d(0, -11px, 0) rotate(0.6deg);
+    transform: perspective(1000px) translate3d(0, -16px, 0) rotateY(8deg) rotateX(-2deg) rotateZ(1.4deg) scale(1.035);
   }
 }
 
 @keyframes kaffs-shadow-breathe {
   0%, 100% {
-    transform: scale(1);
+    transform: scale(1.04);
+    opacity: 0.42;
+  }
+  50% {
+    transform: scale(0.76);
+    opacity: 0.16;
+  }
+}
+
+@keyframes kaffs-glow-zoom {
+  0%, 100% {
+    transform: scale(0.88);
+    opacity: 0.48;
+  }
+  50% {
+    transform: scale(1.16);
+    opacity: 0.85;
+  }
+}
+
+@keyframes kaffs-rays-spin {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.08);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes kaffs-ripple-wave {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.72;
+  }
+  70% {
     opacity: 0.22;
   }
-  50% {
-    transform: scale(0.84);
-    opacity: 0.13;
+  100% {
+    transform: scale(1.48);
+    opacity: 0;
   }
 }
 
-@keyframes kaffs-glow-breathe {
-  0%, 100% {
-    transform: scale(0.95);
-    opacity: 0.20;
+@keyframes kaffs-particle-rise {
+  0% {
+    transform: translate3d(0, 28px, 0) scale(0.6);
+    opacity: 0;
   }
-  50% {
-    transform: scale(1.08);
-    opacity: 0.34;
+  25% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(0, -68px, 0) scale(1.15);
+    opacity: 0;
   }
 }
 
-@keyframes kaffs-box-enter {
+@keyframes kaffs-box-flip {
   0% {
     opacity: 0;
-    transform: scale(0.94) translateY(8px);
+    transform: perspective(900px) rotateY(-24deg) scale(0.88) translateY(14px);
+  }
+  65% {
+    opacity: 1;
+    transform: perspective(900px) rotateY(4deg) scale(1.03) translateY(-2px);
   }
   100% {
     opacity: 1;
-    transform: scale(1) translateY(0);
+    transform: perspective(900px) rotateY(0deg) scale(1) translateY(0);
   }
 }
 
-.animate-kaffs-float {
-  animation: kaffs-float 5.2s ease-in-out infinite;
+.animate-kaffs-levitate {
+  animation: kaffs-levitate 3.4s ease-in-out infinite;
   will-change: transform;
 }
 
 .animate-kaffs-shadow {
-  animation: kaffs-shadow-breathe 5.2s ease-in-out infinite;
+  animation: kaffs-shadow-breathe 3.4s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
 .animate-kaffs-glow {
-  animation: kaffs-glow-breathe 5.2s ease-in-out infinite;
+  animation: kaffs-glow-zoom 2.8s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
+.animate-kaffs-rays {
+  animation: kaffs-rays-spin 11s linear infinite;
+  will-change: transform;
+}
+
+.animate-kaffs-ripple {
+  animation: kaffs-ripple-wave 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-kaffs-ripple-delay {
+  animation: kaffs-ripple-wave 2.6s cubic-bezier(0.22, 1, 0.36, 1) 1.3s infinite;
+  will-change: transform, opacity;
+}
+
+.animate-kaffs-particle-1 {
+  animation: kaffs-particle-rise 2.8s ease-in-out infinite;
+}
+.animate-kaffs-particle-2 {
+  animation: kaffs-particle-rise 3.3s ease-in-out 0.6s infinite;
+}
+.animate-kaffs-particle-3 {
+  animation: kaffs-particle-rise 2.5s ease-in-out 1.2s infinite;
+}
+.animate-kaffs-particle-4 {
+  animation: kaffs-particle-rise 3.1s ease-in-out 1.8s infinite;
+}
+
 .animate-kaffs-enter {
-  animation: kaffs-box-enter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: kaffs-box-flip 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-kaffs-float,
+  .animate-kaffs-levitate,
   .animate-kaffs-shadow,
   .animate-kaffs-glow,
+  .animate-kaffs-rays,
+  .animate-kaffs-ripple,
+  .animate-kaffs-ripple-delay,
+  .animate-kaffs-particle-1,
+  .animate-kaffs-particle-2,
+  .animate-kaffs-particle-3,
+  .animate-kaffs-particle-4,
   .animate-kaffs-enter {
     animation: none;
   }

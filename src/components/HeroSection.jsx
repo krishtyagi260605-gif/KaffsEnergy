@@ -7,6 +7,8 @@ export default function HeroSection() {
   const [heroFlavor, setHeroFlavor] = useState('Cool Mint');
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
 
+  const isCoffee = heroFlavor === 'Coffee Clash';
+
   const scrollTo = (id) => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -19,7 +21,7 @@ export default function HeroSection() {
         name: "KAFF'S energy",
         caffeine: '40mg',
         badge: 'Starter Pack',
-        color: heroFlavor === 'Coffee Clash' ? 'amber' : 'cyan',
+        color: isCoffee ? 'amber' : 'cyan',
       },
       5,
       heroFlavor,
@@ -33,8 +35,8 @@ export default function HeroSection() {
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
     setTilt({
-      rx: Number((-y * 8).toFixed(2)),
-      ry: Number((x * 10).toFixed(2)),
+      rx: Number((-y * 10).toFixed(2)),
+      ry: Number((x * 12).toFixed(2)),
     });
   };
 
@@ -47,7 +49,7 @@ export default function HeroSection() {
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left: Clean Focus-First Hero Copy */}
-          <div className="lg:col-span-6 space-y-6 text-center lg:text-left">
+          <div className="lg:col-span-6 space-y-6 text-center lg:text-left relative z-10">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F2F5F8] dark:bg-white/[0.07] text-xs font-semibold text-slate-700 dark:text-slate-200">
               <span className="w-2 h-2 rounded-full bg-[#16A3C4] dark:bg-[#4AD0EE]" />
               <span>Early Black Friday — 15% OFF</span>
@@ -118,7 +120,7 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* Right: Lively Floating 3D Box Stage (Smooth on Desktop & Mobile Scroll) */}
+          {/* Right: Dynamic Blue/Amber Energy Light & 3D Levitating Box Showcase */}
           <div className="lg:col-span-6 flex flex-col items-center justify-center space-y-5 pt-2">
             <div
               onMouseMove={handleMouseMove}
@@ -135,51 +137,107 @@ export default function HeroSection() {
                 }
               }}
               aria-label={`Switch flavor showcase (currently ${heroFlavor})`}
-              className="relative h-76 sm:h-[380px] w-full flex flex-col items-center justify-center cursor-pointer select-none group"
+              className="relative h-80 sm:h-[400px] w-full max-w-md mx-auto flex flex-col items-center justify-center cursor-pointer select-none group"
             >
-              {/* Subtle breathing ambient glow behind box */}
+              {/* Layer 1: Soft Zooming Radial Blue / Amber Light Bloom */}
               <div
-                className={`animate-kaffs-glow absolute w-56 h-56 sm:w-64 sm:h-64 rounded-full blur-3xl pointer-events-none transition-colors duration-500 ${
-                  heroFlavor === 'Coffee Clash'
-                    ? 'bg-amber-400 dark:bg-amber-500'
-                    : 'bg-[#4AD0EE]'
+                className="animate-kaffs-glow absolute w-72 h-72 sm:w-88 sm:h-88 rounded-full blur-3xl pointer-events-none transition-colors duration-500"
+                style={{
+                  background: isCoffee
+                    ? 'radial-gradient(circle, rgba(245,158,11,0.52) 0%, rgba(217,119,6,0.22) 48%, rgba(245,158,11,0) 75%)'
+                    : 'radial-gradient(circle, rgba(56,189,248,0.58) 0%, rgba(14,165,233,0.28) 46%, rgba(56,189,248,0) 75%)',
+                }}
+              />
+
+              {/* Layer 2: Rotating Soft Radiant Light Rays Behind Carton */}
+              <div
+                className="animate-kaffs-rays absolute w-64 h-64 sm:w-80 sm:h-80 rounded-full blur-2xl opacity-65 pointer-events-none transition-all duration-500"
+                style={{
+                  background: isCoffee
+                    ? 'conic-gradient(from 0deg, transparent 0deg, rgba(251,191,36,0.45) 45deg, transparent 90deg, rgba(245,158,11,0.35) 180deg, transparent 225deg, rgba(251,191,36,0.4) 300deg, transparent 360deg)'
+                    : 'conic-gradient(from 0deg, transparent 0deg, rgba(74,208,238,0.55) 45deg, transparent 90deg, rgba(14,165,233,0.4) 180deg, transparent 225deg, rgba(56,189,248,0.5) 300deg, transparent 360deg)',
+                }}
+              />
+
+              {/* Layer 3: Expanding Luminous Energy Pulse Rings */}
+              <div
+                className={`animate-kaffs-ripple absolute w-56 h-56 sm:w-64 sm:h-64 rounded-full pointer-events-none border-2 ${
+                  isCoffee
+                    ? 'border-amber-400/50 dark:border-amber-400/45 shadow-[0_0_24px_rgba(245,158,11,0.25)]'
+                    : 'border-[#38BDF8]/55 dark:border-[#4AD0EE]/50 shadow-[0_0_26px_rgba(56,189,248,0.3)]'
+                }`}
+              />
+              <div
+                className={`animate-kaffs-ripple-delay absolute w-56 h-56 sm:w-64 sm:h-64 rounded-full pointer-events-none border ${
+                  isCoffee
+                    ? 'border-amber-300/40'
+                    : 'border-[#4AD0EE]/45'
                 }`}
               />
 
-              {/* Cursor-responsive 3D perspective container */}
+              {/* Layer 4: Rising Micro Light Sparkles */}
+              <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                <span
+                  className={`animate-kaffs-particle-1 absolute -translate-x-24 translate-y-12 w-2 h-2 rounded-full blur-[1px] ${
+                    isCoffee ? 'bg-amber-400' : 'bg-[#38BDF8]'
+                  }`}
+                />
+                <span
+                  className={`animate-kaffs-particle-2 absolute translate-x-24 translate-y-10 w-2.5 h-2.5 rounded-full blur-[1px] ${
+                    isCoffee ? 'bg-amber-300' : 'bg-[#4AD0EE]'
+                  }`}
+                />
+                <span
+                  className={`animate-kaffs-particle-3 absolute -translate-x-28 -translate-y-4 w-1.5 h-1.5 rounded-full ${
+                    isCoffee ? 'bg-amber-400' : 'bg-sky-300'
+                  }`}
+                />
+                <span
+                  className={`animate-kaffs-particle-4 absolute translate-x-28 -translate-y-8 w-2 h-2 rounded-full ${
+                    isCoffee ? 'bg-amber-300' : 'bg-cyan-300'
+                  }`}
+                />
+              </div>
+
+              {/* Layer 5: 3D Tilt + Dynamic Levitating Carton */}
               <div
                 style={{
                   transform: `perspective(900px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-                  transition: 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)',
+                  transition: 'transform 200ms cubic-bezier(0.22, 1, 0.36, 1)',
                 }}
                 className="relative z-10 flex items-center justify-center"
               >
-                {/* Continuous gentle floating & weightless sway */}
-                <div className="animate-kaffs-float">
+                <div className="animate-kaffs-levitate">
                   <img
                     key={heroFlavor}
-                    src={
-                      heroFlavor === 'Coffee Clash'
-                        ? '/brand/box-10-coffee.png'
-                        : '/brand/box-10-mint.png'
-                    }
+                    src={isCoffee ? '/brand/box-10-coffee.png' : '/brand/box-10-mint.png'}
                     alt={`KAFF'S Energy ${heroFlavor} Packaging`}
-                    className="animate-kaffs-enter h-64 sm:h-80 w-auto object-contain drop-shadow-[0_20px_24px_rgba(10,18,28,0.16)] dark:drop-shadow-[0_24px_32px_rgba(0,0,0,0.65)] group-active:scale-95 transition-transform duration-150"
+                    className={`animate-kaffs-enter h-64 sm:h-80 w-auto object-contain group-active:scale-95 transition-transform duration-150 ${
+                      isCoffee
+                        ? 'drop-shadow-[0_22px_28px_rgba(180,83,9,0.28)] dark:drop-shadow-[0_24px_34px_rgba(245,158,11,0.22)]'
+                        : 'drop-shadow-[0_22px_28px_rgba(2,132,199,0.28)] dark:drop-shadow-[0_24px_34px_rgba(56,189,248,0.24)]'
+                    }`}
                   />
                 </div>
               </div>
 
-              {/* Synchronized contact shadow under floating box */}
-              <div className="animate-kaffs-shadow w-36 sm:w-44 h-3.5 rounded-full bg-[#0A121C] dark:bg-black blur-md mt-3 pointer-events-none" />
+              {/* Layer 6: Synchronized Blue-Tinted Ground Contact Shadow */}
+              <div
+                className={`animate-kaffs-shadow w-40 sm:w-48 h-4 rounded-full blur-md mt-4 pointer-events-none transition-colors duration-500 ${
+                  isCoffee
+                    ? 'bg-amber-900/40 dark:bg-amber-500/30'
+                    : 'bg-sky-900/40 dark:bg-cyan-400/30'
+                }`}
+              />
             </div>
 
             {/* Clean Minimal Flavor Pill Below Box */}
-            <div className="inline-flex items-center gap-1.5 bg-[#F2F5F8] dark:bg-white/[0.06] p-1 rounded-full border border-slate-200/70 dark:border-white/10">
+            <div className="inline-flex items-center gap-1.5 bg-[#F2F5F8] dark:bg-white/[0.06] p-1 rounded-full border border-slate-200/70 dark:border-white/10 relative z-10">
               <button
                 type="button"
                 onClick={() => setHeroFlavor('Cool Mint')}
                 className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
-                  heroFlavor === 'Cool Mint'
+                  !isCoffee
                     ? 'bg-white dark:bg-[#4AD0EE] text-[#0A121C] shadow-xs font-bold'
                     : 'text-slate-600 dark:text-slate-300 hover:text-[#0A121C] dark:hover:text-white'
                 }`}
@@ -191,7 +249,7 @@ export default function HeroSection() {
                 type="button"
                 onClick={() => setHeroFlavor('Coffee Clash')}
                 className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
-                  heroFlavor === 'Coffee Clash'
+                  isCoffee
                     ? 'bg-white dark:bg-amber-400 text-[#0A121C] shadow-xs font-bold'
                     : 'text-slate-600 dark:text-slate-300 hover:text-[#0A121C] dark:hover:text-white'
                 }`}
