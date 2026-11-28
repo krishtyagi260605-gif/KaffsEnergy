@@ -4,34 +4,34 @@ import { Check } from './Icons';
 export default function ComparisonSection() {
   const comparisons = [
     {
-      feature: 'Time to Focus',
-      kaffs: '3–5 Minutes (Oral)',
+      feature: 'Onset Time',
+      kaffs: 'Minutes (Direct Oral)',
       energyDrinks: '30–45 Minutes',
-      coffee: '25–40 Minutes',
+      beverages: '25–40 Minutes',
     },
     {
       feature: 'Sugar & Calories',
       kaffs: '0g Sugar • 0 kcal',
       energyDrinks: '27g–54g Sugar',
-      coffee: '0–25g (Milk/Sugar)',
+      beverages: 'Often sweetened',
     },
     {
-      feature: 'Liquid & Portability',
-      kaffs: 'Zero liquid • Wallet sized',
-      energyDrinks: '250ml–500ml can',
-      coffee: '250ml spillable cup',
+      feature: 'Portability',
+      kaffs: 'Fits flat in any pocket',
+      energyDrinks: 'Bulky canned bottle',
+      beverages: 'Needs a cup or bottle',
     },
     {
-      feature: 'Energy Crash',
-      kaffs: 'Clean drop-off, no crash',
-      energyDrinks: 'Heavy sugar crash',
-      coffee: 'Afternoon dip',
+      feature: 'Post-Boost Feel',
+      kaffs: 'Smooth & crash-free',
+      energyDrinks: 'Sudden sugar drop',
+      beverages: 'Variable spike & dip',
     },
     {
       feature: 'Cost Per Serving',
       kaffs: '₹33.90 – ₹39.00',
       energyDrinks: '₹125 – ₹160',
-      coffee: '₹180 – ₹280',
+      beverages: '₹150 – ₹260',
     },
   ];
 
@@ -43,14 +43,14 @@ export default function ComparisonSection() {
       <div className="max-w-5xl mx-auto space-y-8">
         <div className="text-center space-y-2 max-w-xl mx-auto">
           <span className="text-xs font-bold uppercase tracking-wider text-[#0E92B2] dark:text-[#4AD0EE]">
-            Side By Side
+            Smarter Energy
           </span>
           <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0A121C] dark:text-white">
-            Why Switch From Coffee & Energy Cans?
+            Why Carry Cans When Focus Fits Flat?
           </h2>
         </div>
 
-        <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-white/10 bg-[#F7F9FB] dark:bg-[#0F1722] shadow-xs">
+        <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-white/10 bg-[#F7F9FB] dark:bg-[#0F1722] shadow-2xs">
           <table className="w-full text-left border-collapse min-w-[540px] text-xs">
             <thead>
               <tr className="border-b border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.03]">
@@ -61,10 +61,10 @@ export default function ComparisonSection() {
                   KAFF'S Strips
                 </th>
                 <th className="p-4 font-bold uppercase text-slate-500 dark:text-slate-400 text-center w-1/5">
-                  Energy Drinks
+                  Energy Cans
                 </th>
                 <th className="p-4 font-bold uppercase text-slate-500 dark:text-slate-400 text-center w-1/5">
-                  Cafe Coffee
+                  Café Drinks
                 </th>
               </tr>
             </thead>
@@ -84,7 +84,7 @@ export default function ComparisonSection() {
                     {row.energyDrinks}
                   </td>
                   <td className="p-4 text-slate-500 dark:text-slate-400 text-center">
-                    {row.coffee}
+                    {row.beverages}
                   </td>
                 </tr>
               ))}

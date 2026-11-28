@@ -4,43 +4,43 @@ import { Star, Check, MessageSquare, X } from './Icons';
 const INITIAL_REVIEWS = [
   {
     id: 'rev-1',
-    author: 'Rohan Malhotra',
+    author: 'Rohan M.',
     location: 'Bengaluru',
     rating: 5,
     flavor: 'Cool Mint',
-    content: 'Replaced my 3 PM office chai completely. Clears brain fog in 3 minutes without sugar crashes or bloated milk.',
+    content: 'Take one before evening gym workouts. Works quick and gives a clean boost without feeling heavy.',
   },
   {
     id: 'rev-2',
-    author: 'Dr. Aditi Sharma',
+    author: 'Aditi S.',
     location: 'Mumbai',
     rating: 5,
     flavor: 'Cool Mint',
-    content: 'Lifesaver during 14-hour hospital shifts. Dissolves smoothly on the tongue and keeps me sharp without upsetting my stomach.',
+    content: 'Very handy during late night shifts. Keeps me awake nicely and fits easily inside a pocket.',
   },
   {
     id: 'rev-3',
-    author: 'Aman Verma',
+    author: 'Aman V.',
     location: 'Gurugram',
     rating: 5,
     flavor: 'Coffee Clash',
-    content: 'Tastes like genuine roasted espresso without weird aftertastes. Keep a pack in my car center console for late highway drives.',
+    content: 'Coffee Clash tastes nice and strong. Kept a box in my car for highway drives and it helps a lot.',
   },
   {
     id: 'rev-4',
-    author: 'Sneha Pillai',
+    author: 'Sneha P.',
     location: 'Hyderabad',
     rating: 5,
     flavor: 'Cool Mint',
-    content: 'Smooth calm focus while coding. Zero jittery hands compared to strong canned energy drinks.',
+    content: 'Gives steady focus while working on my laptop. Does not make my heart race like canned energy drinks.',
   },
   {
     id: 'rev-5',
-    author: 'Devendra Rao',
+    author: 'Devendra R.',
     location: 'Ahmedabad',
     rating: 4,
     flavor: 'Coffee Clash',
-    content: 'Great boost before evening gym workouts. Fits right in my wallet. Courier took 3 days to reach Gujarat, otherwise 5/5.',
+    content: 'Good product and taste is nice. Courier took 3 days to reach Ahmedabad, otherwise very happy with it.',
   },
 ];
 
@@ -48,7 +48,7 @@ export default function ReviewsSection() {
   const [userReviews, setUserReviews] = useState(() => {
     if (typeof window !== 'undefined') {
       try {
-        const saved = localStorage.getItem('kaffs_user_reviews_v2');
+        const saved = localStorage.getItem('kaffs_user_reviews_v3');
         if (saved) {
           const parsed = JSON.parse(saved);
           if (Array.isArray(parsed)) return parsed;
@@ -69,7 +69,6 @@ export default function ReviewsSection() {
     content: '',
   });
 
-  // Display user-submitted reviews + base reviews, capped neatly to keep page compact & scannable
   const visibleReviews = [...userReviews, ...INITIAL_REVIEWS].slice(0, 5);
 
   const handleFormSubmit = (e) => {
@@ -89,10 +88,10 @@ export default function ReviewsSection() {
     setUserReviews(nextUserReviews);
 
     try {
-      localStorage.setItem('kaffs_user_reviews_v2', JSON.stringify(nextUserReviews));
+      localStorage.setItem('kaffs_user_reviews_v3', JSON.stringify(nextUserReviews));
     } catch (err) {}
 
-    setSubmittedMessage('Your review has been added.');
+    setSubmittedMessage('Thanks! Your review is live.');
     setFormData({
       author: '',
       location: '',
@@ -113,7 +112,6 @@ export default function ReviewsSection() {
       className="scroll-mt-24 py-14 sm:py-20 px-4 sm:px-6 bg-white dark:bg-[#0C121B] text-[#0A121C] dark:text-slate-100 border-t border-slate-200/80 dark:border-white/[0.08] transition-colors duration-200"
     >
       <div className="max-w-6xl mx-auto space-y-8">
-        {/* Compact Header Row */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200/80 dark:border-white/[0.08]">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2.5">
@@ -126,11 +124,11 @@ export default function ReviewsSection() {
                 4.9 / 5
               </span>
               <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                Verified Buyer Rating
+                Customer Reviews
               </span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0A121C] dark:text-white">
-              What Customers Are Saying
+              What People Say
             </h2>
           </div>
 
@@ -143,7 +141,7 @@ export default function ReviewsSection() {
           </button>
         </div>
 
-        {/* Simple 5-Review Grid */}
+        {/* 5 Simple Natural Reviews */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
           {visibleReviews.map((rev) => (
             <div
@@ -187,7 +185,7 @@ export default function ReviewsSection() {
         </div>
       </div>
 
-      {/* Simple Write a Review Modal */}
+      {/* Write a Review Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white dark:bg-[#111924] w-full max-w-md rounded-3xl p-6 shadow-2xl border border-slate-200 dark:border-white/10 relative">
@@ -201,10 +199,10 @@ export default function ReviewsSection() {
 
             <div className="space-y-1 mb-5">
               <h3 className="text-lg font-extrabold text-[#0A121C] dark:text-white">
-                Share Your Review
+                Add Your Review
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Tell us how KAFF'S fits into your daily routine.
+                Let others know how KAFF'S works for you.
               </p>
             </div>
 
@@ -273,7 +271,7 @@ export default function ReviewsSection() {
                 <textarea
                   rows={3}
                   required
-                  placeholder="How does it feel? *"
+                  placeholder="Share your honest thoughts *"
                   value={formData.content}
                   onChange={(e) => setFormData({ ...formData, content: e.target.value })}
                   className="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-white/[0.04] text-[#0A121C] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0E92B2] resize-none"
@@ -283,7 +281,7 @@ export default function ReviewsSection() {
                   type="submit"
                   className="w-full py-3 rounded-full font-bold text-xs uppercase tracking-wider bg-[#0A121C] text-white dark:bg-[#4AD0EE] dark:text-[#0A121C] cursor-pointer"
                 >
-                  Post Review
+                  Submit Review
                 </button>
               </form>
             )}

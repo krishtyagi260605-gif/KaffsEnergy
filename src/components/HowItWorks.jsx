@@ -4,27 +4,27 @@ export default function HowItWorks() {
   const steps = [
     {
       num: '01',
-      title: 'Slide Out',
+      title: 'Peel a strip',
       timing: 'Instant',
-      description: 'Pull a single sealed strip from the slim pocket box. Thin as paper, fits anywhere.',
+      description: 'Slide a single moisture-sealed strip out of the pocket box.',
     },
     {
       num: '02',
-      title: 'Place on Tongue',
+      title: 'Place on tongue',
       timing: '1 Sec',
-      description: 'Lay it flat on your tongue. Zero water, shaker bottle, or coffee machine needed.',
+      description: 'Put it straight on your tongue—no water, cups, or shakers needed.',
     },
     {
       num: '03',
-      title: 'Dissolves Cleanly',
+      title: 'Melts cleanly',
       timing: '30 Sec',
-      description: 'Melts cleanly in 30 seconds in Cool Mint or Coffee Clash flavor with zero sticky grit.',
+      description: 'Dissolves quickly on your tongue in Cool Mint or Coffee Clash.',
     },
     {
       num: '04',
-      title: 'Feel the Clarity',
-      timing: '3–5 Min',
-      description: 'Absorbs rapidly through your mouth for smooth alertness without an energy drink crash.',
+      title: 'Feel the focus',
+      timing: 'Minutes',
+      description: 'Steady alertness without jitters or a heavy sugar drop later.',
     },
   ];
 
@@ -39,7 +39,7 @@ export default function HowItWorks() {
             How It Works
           </span>
           <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0A121C] dark:text-white leading-tight">
-            Clean energy in 4 simple steps.
+            Clean focus in 4 quick steps.
           </h2>
         </div>
 

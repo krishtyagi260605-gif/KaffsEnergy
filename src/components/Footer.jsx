@@ -86,7 +86,7 @@ export default function Footer() {
               />
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm leading-relaxed">
-              40mg fast-dissolving oral caffeine strips powered by L-Theanine and B-vitamins. Engineered for moments coffee is too slow.
+              40mg fast-dissolving oral caffeine strips powered by natural caffeine, L-theanine, and B-vitamins. Clean focus that fits in your pocket.
             </p>
             <div className="text-xs font-semibold text-[#0A121C] dark:text-slate-300">
               WhatsApp Support: +91 9315060525

@@ -6,24 +6,24 @@ export default function FAQSection() {
 
   const faqs = [
     {
-      q: "How do KAFF'S caffeine strips work?",
-      a: 'Place one strip on your tongue. It dissolves smoothly in about 30 seconds and absorbs directly into your bloodstream so you feel clean focus in 3–5 minutes—no water needed.',
+      q: "How do KAFF'S strips work and how fast do they act?",
+      a: 'Place one strip flat on your tongue. It melts cleanly in about 30 seconds and absorbs directly through the mouth so you feel clean focus within minutes—no water required.',
     },
     {
-      q: 'How much caffeine is in one strip?',
-      a: 'Each strip delivers 40mg of caffeine (roughly one light espresso) paired with 10mg L-Theanine for calm alertness, plus Vitamin B6 and B12. Zero sugar and zero calories.',
+      q: 'How much caffeine and L-theanine are in one strip?',
+      a: 'Each strip has 40mg of natural caffeine paired with 10mg L-theanine, plus Vitamin B6 and B12. Zero sugar and zero calories.',
     },
     {
-      q: 'What flavors & discounts are live right now?',
-      a: 'Available in Cool Mint and Coffee Clash. With Early Black Friday 15% OFF automatically applied, the Pack of 5 is ₹195 (MRP ₹229) and Pack of 10 is ₹339 (MRP ₹399) with free pan-India shipping.',
+      q: 'How many strips can I have in a day?',
+      a: 'Most customers take 1 strip when they need calm focus or 2 strips before a workout. Follow standard daily caffeine guidance (stay under 400mg caffeine per day). Not for children, pregnant, or nursing women.',
     },
     {
-      q: 'How do I claim a coupon like founder001?',
-      a: 'Add a Pack of 5 to your bag (or apply code directly inside your bag/checkout). Single-use founder vouchers reduce 1 Pack of 5 to ₹0 immediately.',
+      q: 'What flavors and packs are available right now?',
+      a: 'We offer Cool Mint and Coffee Clash in Starter Packs (5 strips — ₹195) and Power Packs (10 strips — ₹339) with 15% Early Black Friday savings and free pan-India shipping.',
     },
     {
-      q: 'When does Batch 001 ship?',
-      a: 'Batch 001 dispatches within 2–3 weeks of pre-order confirmation. You receive live SMS & WhatsApp courier tracking once shipped.',
+      q: 'When will my order arrive?',
+      a: 'Batch 001 orders dispatch in 2–3 weeks with live SMS & WhatsApp tracking sent straight to your number once shipped.',
     },
   ];
 

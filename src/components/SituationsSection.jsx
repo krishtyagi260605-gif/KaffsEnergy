@@ -4,39 +4,39 @@ import { Briefcase, Car, Dumbbell, BookOpen, Check } from './Icons';
 export default function SituationsSection() {
   const situations = [
     {
-      time: '3:15 PM',
+      time: 'Midday',
       tag: 'Work & Calls',
-      title: 'Beat the afternoon wall before calls.',
+      title: 'Lock in before important calls.',
       description:
-        'Skip heavy milk tea or waiting 25 minutes for delivery coffee. One Cool Mint strip melts in 30 seconds for crisp focus and fresh breath.',
+        'When your focus starts slipping mid-afternoon, one Cool Mint strip helps clear your head and keeps breath fresh in 30 seconds.',
       benefit: 'Fresh breath + clean alertness',
       Icon: Briefcase,
     },
     {
-      time: '11:45 PM',
-      tag: 'Highway Drives',
-      title: 'Stay sharp without roadside stops.',
+      time: 'Night',
+      tag: 'Late Drives',
+      title: 'Stay alert on long highway stretches.',
       description:
-        'No juggling hot spillable cups at 90 km/h. Slide out one sealed strip with one hand from your car console or pocket.',
-      benefit: 'One-handed & spill-proof',
+        'Keep a pack in your car console. Quick, one-handed, and easy to take on the move when you need steady attention.',
+      benefit: 'Zero spills • Pocket ready',
       Icon: Car,
     },
     {
-      time: '6:30 PM',
-      tag: 'Gym & Workouts',
-      title: 'Lift heavy without water bloat.',
+      time: 'Training',
+      tag: 'Gym & Sports',
+      title: 'Pre-session drive without feeling full.',
       description:
-        'Chugging 500ml of sugary pre-workout before squats slows you down. Two strips give 80mg clean caffeine with zero liquid slosh.',
-      benefit: 'Zero stomach discomfort',
+        'Two strips give 80mg clean caffeine right before heavy lifts or runs—no heavy liquids sloshing in your stomach.',
+      benefit: 'Light on your stomach',
       Icon: Dumbbell,
     },
     {
-      time: '1:30 AM',
-      tag: 'Study & Coding',
-      title: 'Deep focus with no racing heart.',
+      time: 'Late Hours',
+      tag: 'Study & Sprints',
+      title: 'Steady focus without racing heartbeats.',
       description:
-        'Caffeine paired with 10mg L-Theanine delivers smooth, calm drive through late sprints — without a sugar crash afterward.',
-      benefit: 'Jitter-free, steady taper',
+        '40mg caffeine combined with L-theanine delivers calm clarity so you finish deep work without feeling shaky afterward.',
+      benefit: 'Smooth finish, no crash',
       Icon: BookOpen,
     },
   ];
@@ -50,14 +50,14 @@ export default function SituationsSection() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-2 max-w-xl">
             <span className="text-xs font-bold uppercase tracking-wider text-[#0E92B2] dark:text-[#4AD0EE]">
-              Built For Daily Life
+              Everyday Focus
             </span>
             <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0A121C] dark:text-white leading-tight">
-              All the focus of coffee, without carrying a cup.
+              Get in the zone whenever your day demands it.
             </h2>
           </div>
           <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md">
-            Keep a slim box in your pocket, wallet, or glovebox for any moment your energy dips.
+            Slip a thin pack into your wallet, bag, or pocket so clean focus is always within reach.
           </p>
         </div>
 
@@ -74,7 +74,7 @@ export default function SituationsSection() {
                     <div className="w-9 h-9 rounded-xl bg-white dark:bg-white/[0.06] border border-slate-200 dark:border-white/10 flex items-center justify-center text-[#0E92B2] dark:text-[#4AD0EE]">
                       <Icon className="w-4 h-4" />
                     </div>
-                    <span className="text-[11px] font-mono font-semibold text-slate-500 dark:text-slate-400">
+                    <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                       {item.time}
                     </span>
                   </div>

@@ -342,7 +342,7 @@ export default function CheckoutModal() {
             {/* Promo Code Row */}
             <div className="p-3.5 bg-[#F7F9FB] dark:bg-white/[0.03] rounded-2xl border border-slate-200 dark:border-white/10 space-y-2">
               <div className="text-[11px] uppercase text-slate-600 dark:text-slate-400 font-bold flex items-center justify-between">
-                <span>Promo / Founder Code</span>
+                <span>Have a Promo Code?</span>
                 {appliedCoupon && (
                   <span className="text-emerald-600 dark:text-emerald-400 font-bold">
                     ✓ APPLIED: {appliedCoupon}
@@ -353,7 +353,7 @@ export default function CheckoutModal() {
                 <div className="flex gap-2">
                   <input
                     type="text"
-                    placeholder="Enter code (e.g. founder001)"
+                    placeholder="Enter promo code"
                     value={couponCodeInput}
                     onChange={(e) => setCouponCodeInput(e.target.value)}
                     onKeyDown={(e) => {
@@ -374,7 +374,7 @@ export default function CheckoutModal() {
                 </div>
               ) : (
                 <div className="flex items-center justify-between text-xs text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 px-3 py-2 rounded-xl">
-                  <span>1x Pack of 5 is 100% FREE (Founder Voucher)</span>
+                  <span>1x Pack of 5 covered 100%</span>
                   <button
                     type="button"
                     onClick={removeCoupon}

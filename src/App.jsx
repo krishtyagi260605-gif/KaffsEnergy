@@ -5,10 +5,10 @@ import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import SituationsSection from './components/SituationsSection';
 import ProductShowcase from './components/ProductShowcase';
-import ReviewsSection from './components/ReviewsSection';
+import ProductFeature from './components/ProductFeature';
 import HowItWorks from './components/HowItWorks';
 import ComparisonSection from './components/ComparisonSection';
-import ProductFeature from './components/ProductFeature';
+import ReviewsSection from './components/ReviewsSection';
 import FAQSection from './components/FAQSection';
 import BrandClosing from './components/BrandClosing';
 import Footer from './components/Footer';
@@ -61,10 +61,10 @@ export default function App() {
           <HeroSection />
           <SituationsSection />
           <ProductShowcase />
-          <ReviewsSection />
+          <ProductFeature />
           <HowItWorks />
           <ComparisonSection />
-          <ProductFeature />
+          <ReviewsSection />
           <FAQSection />
           <BrandClosing />
           <Footer />
