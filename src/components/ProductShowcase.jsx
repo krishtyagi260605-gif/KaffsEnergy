@@ -33,7 +33,7 @@ function ProductCard({ sku, onAddToCart }) {
           key={`${sku.id}-${selectedFlavor}`}
           src={currentImage}
           alt={`${sku.title} - ${selectedFlavor}`}
-          className="h-full w-auto max-h-[225px] object-contain drop-shadow-[0_18px_22px_rgba(10,18,28,0.18)] dark:drop-shadow-[0_20px_28px_rgba(0,0,0,0.65)] transition-transform duration-300 hover:scale-105"
+          className="animate-kaffs-enter h-full w-auto max-h-[225px] object-contain drop-shadow-[0_18px_22px_rgba(10,18,28,0.18)] dark:drop-shadow-[0_20px_28px_rgba(0,0,0,0.65)] transition-transform duration-300 hover:scale-105"
           loading="lazy"
         />
       </div>

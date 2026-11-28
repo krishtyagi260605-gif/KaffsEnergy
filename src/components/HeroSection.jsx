@@ -5,6 +5,7 @@ import { ArrowRight, Star, Check, ShoppingBag } from './Icons';
 export default function HeroSection() {
   const { addToCart, setIsCartOpen } = useCart();
   const [heroFlavor, setHeroFlavor] = useState('Cool Mint');
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
 
   const scrollTo = (id) => {
     const el = document.getElementById(id);
@@ -27,8 +28,22 @@ export default function HeroSection() {
     setIsCartOpen(true);
   };
 
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({
+      rx: Number((-y * 8).toFixed(2)),
+      ry: Number((x * 10).toFixed(2)),
+    });
+  };
+
+  const handleMouseLeave = () => {
+    setTilt({ rx: 0, ry: 0 });
+  };
+
   return (
-    <section className="pt-28 sm:pt-36 pb-16 sm:pb-24 px-4 sm:px-6 bg-[#FFFFFF] dark:bg-[#080D14] text-[#0A121C] dark:text-slate-100 transition-colors duration-200">
+    <section className="pt-28 sm:pt-36 pb-16 sm:pb-24 px-4 sm:px-6 bg-[#FFFFFF] dark:bg-[#080D14] text-[#0A121C] dark:text-slate-100 transition-colors duration-200 overflow-x-clip">
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left: Clean Focus-First Hero Copy */}
@@ -103,27 +118,59 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* Right: Open Clean Floating Box Display (Zero Box Frame Clutter) */}
-          <div className="lg:col-span-6 flex flex-col items-center justify-center space-y-6">
-            <div className="relative h-72 sm:h-96 w-full flex items-center justify-center">
-              {/* Soft subtle ambient glow under the floating box */}
+          {/* Right: Lively Floating 3D Box Stage (Smooth on Desktop & Mobile Scroll) */}
+          <div className="lg:col-span-6 flex flex-col items-center justify-center space-y-5 pt-2">
+            <div
+              onMouseMove={handleMouseMove}
+              onMouseLeave={handleMouseLeave}
+              onClick={() =>
+                setHeroFlavor((prev) => (prev === 'Cool Mint' ? 'Coffee Clash' : 'Cool Mint'))
+              }
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setHeroFlavor((prev) => (prev === 'Cool Mint' ? 'Coffee Clash' : 'Cool Mint'));
+                }
+              }}
+              aria-label={`Switch flavor showcase (currently ${heroFlavor})`}
+              className="relative h-76 sm:h-[380px] w-full flex flex-col items-center justify-center cursor-pointer select-none group"
+            >
+              {/* Subtle breathing ambient glow behind box */}
               <div
-                className={`absolute w-56 h-56 rounded-full blur-3xl opacity-25 pointer-events-none transition-colors duration-500 ${
+                className={`animate-kaffs-glow absolute w-56 h-56 sm:w-64 sm:h-64 rounded-full blur-3xl pointer-events-none transition-colors duration-500 ${
                   heroFlavor === 'Coffee Clash'
                     ? 'bg-amber-400 dark:bg-amber-500'
                     : 'bg-[#4AD0EE]'
                 }`}
               />
-              <img
-                key={heroFlavor}
-                src={
-                  heroFlavor === 'Coffee Clash'
-                    ? '/brand/box-10-coffee.png'
-                    : '/brand/box-10-mint.png'
-                }
-                alt={`KAFF'S Energy ${heroFlavor} Packaging`}
-                className="relative z-10 h-full w-auto max-h-[340px] object-contain drop-shadow-[0_26px_32px_rgba(10,18,28,0.22)] dark:drop-shadow-[0_28px_40px_rgba(0,0,0,0.75)] transition-transform duration-300 hover:scale-[1.03]"
-              />
+
+              {/* Cursor-responsive 3D perspective container */}
+              <div
+                style={{
+                  transform: `perspective(900px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+                  transition: 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)',
+                }}
+                className="relative z-10 flex items-center justify-center"
+              >
+                {/* Continuous gentle floating & weightless sway */}
+                <div className="animate-kaffs-float">
+                  <img
+                    key={heroFlavor}
+                    src={
+                      heroFlavor === 'Coffee Clash'
+                        ? '/brand/box-10-coffee.png'
+                        : '/brand/box-10-mint.png'
+                    }
+                    alt={`KAFF'S Energy ${heroFlavor} Packaging`}
+                    className="animate-kaffs-enter h-64 sm:h-80 w-auto object-contain drop-shadow-[0_20px_24px_rgba(10,18,28,0.16)] dark:drop-shadow-[0_24px_32px_rgba(0,0,0,0.65)] group-active:scale-95 transition-transform duration-150"
+                  />
+                </div>
+              </div>
+
+              {/* Synchronized contact shadow under floating box */}
+              <div className="animate-kaffs-shadow w-36 sm:w-44 h-3.5 rounded-full bg-[#0A121C] dark:bg-black blur-md mt-3 pointer-events-none" />
             </div>
 
             {/* Clean Minimal Flavor Pill Below Box */}
@@ -131,7 +178,7 @@ export default function HeroSection() {
               <button
                 type="button"
                 onClick={() => setHeroFlavor('Cool Mint')}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
                   heroFlavor === 'Cool Mint'
                     ? 'bg-white dark:bg-[#4AD0EE] text-[#0A121C] shadow-xs font-bold'
                     : 'text-slate-600 dark:text-slate-300 hover:text-[#0A121C] dark:hover:text-white'
@@ -143,7 +190,7 @@ export default function HeroSection() {
               <button
                 type="button"
                 onClick={() => setHeroFlavor('Coffee Clash')}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
                   heroFlavor === 'Coffee Clash'
                     ? 'bg-white dark:bg-amber-400 text-[#0A121C] shadow-xs font-bold'
                     : 'text-slate-600 dark:text-slate-300 hover:text-[#0A121C] dark:hover:text-white'

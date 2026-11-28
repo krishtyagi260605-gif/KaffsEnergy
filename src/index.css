@@ -26,6 +26,77 @@
   }
 }
 
+/* Lively yet subtle product showcase motion */
+@keyframes kaffs-float {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(-0.5deg);
+  }
+  50% {
+    transform: translate3d(0, -11px, 0) rotate(0.6deg);
+  }
+}
+
+@keyframes kaffs-shadow-breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.22;
+  }
+  50% {
+    transform: scale(0.84);
+    opacity: 0.13;
+  }
+}
+
+@keyframes kaffs-glow-breathe {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.20;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.34;
+  }
+}
+
+@keyframes kaffs-box-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.94) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-kaffs-float {
+  animation: kaffs-float 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-kaffs-shadow {
+  animation: kaffs-shadow-breathe 5.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-kaffs-glow {
+  animation: kaffs-glow-breathe 5.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-kaffs-enter {
+  animation: kaffs-box-enter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-kaffs-float,
+  .animate-kaffs-shadow,
+  .animate-kaffs-glow,
+  .animate-kaffs-enter {
+    animation: none;
+  }
+}
+
 /* Minimal Modern Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
