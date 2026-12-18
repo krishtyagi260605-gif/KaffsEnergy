@@ -40,7 +40,7 @@ export default function Footer() {
             By ordering on <strong>kaffsenergy.shop</strong>, you agree to our batch production & product terms:
           </p>
           <p>
-            Pack of 10 Strips is priced at ₹399 (MRP ₹469 incl. of all taxes) during Batch 001. Orders dispatch in our 350 GSM pocket box with SMS/WhatsApp tracking. Each strip contains 40mg caffeine (adults 18+ only; not for children, pregnant, or lactating women).
+            Pack of 10 Strips is priced at ₹375 (MRP ₹469 incl. of all taxes) during our Christmas Sale. Orders dispatch in our 350 GSM pocket box with SMS/WhatsApp tracking. Each strip contains 40mg caffeine (adults 18+ only; not for children, pregnant, or lactating women).
           </p>
         </div>
       ),
@@ -106,7 +106,7 @@ export default function Footer() {
               </li>
               <li>
                 <button onClick={() => scrollTo('shop')} className="hover:text-[#1F8E6B] dark:hover:text-[#54C29F] cursor-pointer">
-                  Shop Pack of 10 (15% OFF)
+                  Shop Pack of 10 (20% OFF)
                 </button>
               </li>
               <li>

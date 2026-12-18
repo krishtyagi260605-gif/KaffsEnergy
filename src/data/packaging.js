@@ -29,5 +29,6 @@ export const PACKAGING_FORMATS = [
 ];
 
 export const PACK_10_MRP = 469;
-export const PACK_10_SALE_PRICE = 399; // Flat 15% OFF Early Black Friday (₹469 - ₹70)
+export const SALE_DISCOUNT_PERCENT = 20;
+export const PACK_10_SALE_PRICE = 375; // Flat 20% OFF Christmas Sale (₹469 - ₹94)
 export const PACK_10_STRIPS = 10;

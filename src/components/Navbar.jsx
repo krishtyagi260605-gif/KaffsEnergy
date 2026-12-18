@@ -38,9 +38,9 @@ export default function Navbar() {
       <div className="bg-[#0A121C] text-slate-200 dark:bg-[#05080D] py-1.5 px-4 text-center border-b border-white/10">
         <div className="max-w-6xl mx-auto flex items-center justify-center gap-2 text-[11px] sm:text-xs font-medium">
           <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#54C29F]" />
-          <span className="font-semibold text-white">Early Black Friday — 15% OFF</span>
+          <span className="font-semibold text-white">Christmas Sale — 20% OFF</span>
           <span className="hidden sm:inline text-slate-300">
-            • 10-Strip Pack at ₹399 (MRP ₹469) • Free Pan-India Delivery
+            • 10-Strip Pack at ₹375 (MRP ₹469) • Free Pan-India Delivery
           </span>
         </div>
       </div>
@@ -86,7 +86,7 @@ export default function Navbar() {
             >
               <span>Shop Pack</span>
               <span className="px-1.5 py-0.5 rounded bg-[#54C29F]/15 text-[#1B7F60] dark:text-[#54C29F] text-[10px] font-bold">
-                15% OFF
+                20% OFF
               </span>
             </button>
             <button
@@ -145,7 +145,7 @@ export default function Navbar() {
               onClick={() => scrollToSection('shop')}
               className="hidden sm:inline-flex items-center px-4 py-2 rounded-full font-bold text-xs bg-[#0A121C] text-white hover:bg-[#172436] dark:bg-[#54C29F] dark:text-[#0A121C] dark:hover:bg-[#6ad4b2] transition-all cursor-pointer active:scale-95 shadow-xs"
             >
-              Order Now — ₹399
+              Order Now — ₹375
             </button>
 
             <button
@@ -170,7 +170,7 @@ export default function Navbar() {
                 className="text-left py-2.5 flex items-center justify-between"
               >
                 <span>Shop Pack (10 Strips)</span>
-                <span className="text-xs text-[#1B7F60] dark:text-[#54C29F] font-bold">15% OFF</span>
+                <span className="text-xs text-[#1B7F60] dark:text-[#54C29F] font-bold">20% OFF</span>
               </button>
               <button
                 onClick={() => scrollToSection('reviews')}
@@ -210,7 +210,7 @@ export default function Navbar() {
               onClick={() => scrollToSection('shop')}
               className="w-full py-3 rounded-full font-bold text-xs uppercase tracking-wider bg-[#0A121C] text-white dark:bg-[#54C29F] dark:text-[#0A121C]"
             >
-              Order Now — ₹399
+              Order Now — ₹375
             </button>
           </div>
         )}

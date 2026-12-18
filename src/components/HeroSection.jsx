@@ -53,7 +53,7 @@ export default function HeroSection() {
           <div className="lg:col-span-5 space-y-6 text-center lg:text-left relative z-10">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F2F5F8] dark:bg-white/[0.07] text-xs font-semibold text-slate-700 dark:text-slate-200">
               <span className="w-2 h-2 rounded-full bg-[#54C29F]" />
-              <span>10 Strips Pocket Pack • Early Black Friday 15% OFF</span>
+              <span>10 Strips Pocket Pack • Christmas Sale 20% OFF</span>
             </div>
 
             <div className="space-y-4">

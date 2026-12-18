@@ -1,8 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { PACK_10_MRP, PACK_10_STRIPS } from '../data/packaging';
+import { PACK_10_MRP, PACK_10_STRIPS, SALE_DISCOUNT_PERCENT } from '../data/packaging';
 
-// Early Black Friday Sale: flat 15% off on all orders — applied automatically (₹469 -> ₹399)
-const SALE_DISCOUNT_PERCENT = 15;
+// Christmas Sale: flat 20% off on all orders — applied automatically (₹469 -> ₹375)
 
 const defaultContext = {
   cartItems: [],

@@ -59,7 +59,7 @@ function FlavorOrderCard({ flavor, accentHex, tagText, description, onAdd }) {
         </div>
       </div>
 
-      {/* Details & Pricing (Pack of 10 Only — ₹399) */}
+      {/* Details & Pricing (Pack of 10 Only — ₹375) */}
       <div className="space-y-4 pt-3 border-t border-slate-200/70 dark:border-white/[0.08]">
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-1">
@@ -83,7 +83,7 @@ function FlavorOrderCard({ flavor, accentHex, tagText, description, onAdd }) {
                   : 'text-[#1F8E6B] dark:text-[#54C29F]'
               }`}
             >
-              15% OFF • ₹39.90 / strip
+              20% OFF • ₹37.50 / strip
             </span>
           </div>
         </div>

@@ -28,7 +28,7 @@ export default function MobileStickyBar() {
       <div className="max-w-md mx-auto bg-white/95 dark:bg-[#0F1722]/95 backdrop-blur-lg border border-slate-200 dark:border-white/15 rounded-2xl p-3 px-4 flex items-center justify-between shadow-xl">
         <div className="space-y-0.5">
           <div className="text-[10px] uppercase font-bold text-[#1F8E6B] dark:text-[#54C29F]">
-            Pack of 10 Strips • 15% OFF
+            Pack of 10 Strips • Christmas 20% OFF
           </div>
           <div className="flex items-baseline gap-2">
             <span className="text-sm font-extrabold text-[#0A121C] dark:text-white">

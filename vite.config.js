@@ -37,7 +37,7 @@ function cashfreeDevPlugin() {
                 },
                 body: JSON.stringify({
                   order_id: orderId,
-                  order_amount: Number(payload.amount || 399),
+                  order_amount: Number(payload.amount || 375),
                   order_currency: 'INR',
                   customer_details: {
                     customer_id: `cust_${phone}`,

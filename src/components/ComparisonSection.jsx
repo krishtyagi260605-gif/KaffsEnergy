@@ -29,7 +29,7 @@ export default function ComparisonSection() {
     },
     {
       feature: 'Cost Per Serving',
-      kaffs: '₹39.90 / strip',
+      kaffs: '₹37.50 / strip',
       energyDrinks: '₹125 – ₹160',
       beverages: '₹150 – ₹260',
     },

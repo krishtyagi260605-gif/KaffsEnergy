@@ -55,7 +55,7 @@ export default function CheckoutModal() {
               cfOrderId: data.cf_order_id,
               backerNumber: Math.floor(715 + Math.random() * 20),
               method: 'Instant UPI (Cashfree Secured)',
-              amount: data.order_amount || 399,
+              amount: data.order_amount || 375,
               status: isPaid ? 'PAID & VERIFIED' : data.order_status || 'CONFIRMED',
               name: data.customer_details?.customer_name || 'Valued Backer',
               phone: data.customer_details?.customer_phone || '',
@@ -69,7 +69,7 @@ export default function CheckoutModal() {
               id: urlOrderId.toUpperCase(),
               backerNumber: Math.floor(715 + Math.random() * 20),
               method: 'Instant UPI (Cashfree Secured)',
-              amount: 399,
+              amount: 375,
               status: 'PAID & VERIFIED',
             });
             setIsSuccess(true);
@@ -321,7 +321,7 @@ export default function CheckoutModal() {
                 Delivery & Payment
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                15% OFF Early Black Friday • Free Pan-India Delivery • Ships in 2–3 weeks
+                20% OFF Christmas Sale • Free Pan-India Delivery • Ships in 2–3 weeks
               </p>
             </div>
 
@@ -513,7 +513,7 @@ export default function CheckoutModal() {
                 </div>
                 {saleDiscountAmount > 0 && (
                   <div className="flex justify-between text-[#0A121C] dark:text-white font-semibold">
-                    <span>Early Black Friday (15% OFF):</span>
+                    <span>Christmas Sale (20% OFF):</span>
                     <span className="text-[#1F8E6B] dark:text-[#54C29F]">−₹{saleDiscountAmount}</span>
                   </div>
                 )}
@@ -601,7 +601,7 @@ export default function CheckoutModal() {
                 href={`https://wa.me/919315060525?text=${encodeURIComponent(
                   completedOrder?.amount === 0
                     ? `Hi KAFF'S Energy! I just claimed my FREE Pack of 10 (Order ${completedOrder?.id || ''}). Please confirm my dispatch!`
-                    : `Hi KAFF'S Energy! I just completed my pre-order ${completedOrder?.id || ''} for ₹${completedOrder?.amount || 399}. Please share my confirmation receipt!`
+                    : `Hi KAFF'S Energy! I just completed my pre-order ${completedOrder?.id || ''} for ₹${completedOrder?.amount || 375}. Please share my confirmation receipt!`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"

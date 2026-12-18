@@ -19,7 +19,7 @@ export default function FAQSection() {
     },
     {
       q: 'What flavors and pack size are available?',
-      a: 'Available as a 10-Strip Pack in Cool Mint and Coffee Clash at ₹399 (MRP ₹469 — 15% Early Black Friday OFF) with free shipping across India.',
+      a: 'Available as a 10-Strip Pack in Cool Mint and Coffee Clash at ₹375 (MRP ₹469 — 20% Christmas Sale OFF) with free shipping across India.',
     },
     {
       q: 'How many strips can I have in a day?',

@@ -51,7 +51,7 @@ export default function CartDrawer() {
         <div className="p-5 sm:p-6 border-b border-slate-200 dark:border-white/10 flex items-center justify-between">
           <div className="space-y-0.5">
             <span className="text-[11px] font-bold text-[#1F8E6B] dark:text-[#54C29F] uppercase tracking-wider">
-              Early Black Friday • 15% OFF
+              Christmas Sale • 20% OFF
             </span>
             <h3 className="text-lg font-extrabold text-[#0A121C] dark:text-white">
               Your Bag
@@ -91,7 +91,7 @@ export default function CartDrawer() {
           ) : (
             cartItems.map((item) => {
               const itemTotal = item.price * item.quantity;
-              const itemDiscount = Math.round(itemTotal * 0.15);
+              const itemDiscount = Math.round(itemTotal * 0.20);
               const itemSalePrice = itemTotal - itemDiscount;
               return (
                 <div
@@ -229,7 +229,7 @@ export default function CartDrawer() {
                 <span className="text-slate-400 line-through">₹{subtotal}</span>
               </div>
               <div className="flex justify-between text-[#0A121C] dark:text-white font-semibold">
-                <span>Early Black Friday (15% OFF)</span>
+                <span>Christmas Sale (20% OFF)</span>
                 <span className="text-[#1F8E6B] dark:text-[#54C29F]">−₹{saleDiscountAmount}</span>
               </div>
               {appliedCoupon && couponDiscount > 0 && (
