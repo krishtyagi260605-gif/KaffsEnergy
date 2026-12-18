@@ -1,16 +1,11 @@
 import React, { useState } from 'react';
 import { useCart } from '../context/CartContext';
+import { ACTIVE_PACKAGING, PACKAGING_FORMATS } from '../data/packaging';
 import { X, Trash2, Plus, Minus, ShoppingBag, ArrowRight, Check } from './Icons';
 
-function getItemImage(packSize, flavor) {
-  if (packSize === 10) {
-    return flavor === 'Coffee Clash'
-      ? '/brand/box-10-coffee.png'
-      : '/brand/box-10-mint.png';
-  }
-  return flavor === 'Coffee Clash'
-    ? '/brand/box-5-coffee.png'
-    : '/brand/box-5-mint.png';
+function getItemImage(flavor) {
+  const activePkg = PACKAGING_FORMATS.find((p) => p.id === ACTIVE_PACKAGING) || PACKAGING_FORMATS[0];
+  return activePkg.images[flavor] || activePkg.images['Cool Mint'];
 }
 
 export default function CartDrawer() {
@@ -55,7 +50,7 @@ export default function CartDrawer() {
         {/* Header */}
         <div className="p-5 sm:p-6 border-b border-slate-200 dark:border-white/10 flex items-center justify-between">
           <div className="space-y-0.5">
-            <span className="text-[11px] font-bold text-[#0E92B2] dark:text-[#4AD0EE] uppercase tracking-wider">
+            <span className="text-[11px] font-bold text-[#1F8E6B] dark:text-[#54C29F] uppercase tracking-wider">
               Early Black Friday • 15% OFF
             </span>
             <h3 className="text-lg font-extrabold text-[#0A121C] dark:text-white">
@@ -80,7 +75,7 @@ export default function CartDrawer() {
               </div>
               <div className="space-y-1">
                 <h4 className="text-sm font-bold text-[#0A121C] dark:text-white">Your bag is empty</h4>
-                <p className="text-xs text-slate-500">Pick Cool Mint or Coffee Clash to start.</p>
+                <p className="text-xs text-slate-500">Pick Cool Mint or Coffee Clash (10 Strips).</p>
               </div>
               <button
                 onClick={() => {
@@ -88,9 +83,9 @@ export default function CartDrawer() {
                   const el = document.getElementById('shop');
                   if (el) el.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="px-5 py-2.5 rounded-full bg-[#0A121C] text-white dark:bg-[#4AD0EE] dark:text-[#0A121C] text-xs font-bold cursor-pointer"
+                className="px-5 py-2.5 rounded-full bg-[#0A121C] text-white dark:bg-[#54C29F] dark:text-[#0A121C] text-xs font-bold cursor-pointer"
               >
-                Browse Packs
+                Choose Flavor
               </button>
             </div>
           ) : (
@@ -104,9 +99,9 @@ export default function CartDrawer() {
                   className="p-3.5 rounded-2xl bg-[#F7F9FB] dark:bg-[#111924] border border-slate-200 dark:border-white/[0.08] flex items-center justify-between gap-3"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-14 h-14 rounded-xl bg-[#EEF2F6] dark:bg-[#131C28] border border-slate-200/70 dark:border-white/10 p-1.5 overflow-hidden shrink-0 flex items-center justify-center">
+                    <div className="w-14 h-14 rounded-xl bg-white dark:bg-[#131C28] border border-slate-200/70 dark:border-white/10 p-1.5 overflow-hidden shrink-0 flex items-center justify-center">
                       <img
-                        src={getItemImage(item.packSize, item.flavor)}
+                        src={getItemImage(item.flavor)}
                         alt={item.flavor}
                         className="w-full h-full object-contain drop-shadow-sm"
                       />
@@ -115,13 +110,13 @@ export default function CartDrawer() {
                     <div className="space-y-1 min-w-0">
                       <div className="flex items-center gap-1.5 flex-wrap">
                         <h4 className="text-sm font-bold text-[#0A121C] dark:text-white">
-                          {item.packSize === 5 ? 'Starter Pack (5)' : 'Power Pack (10)'}
+                          Pack of 10
                         </h4>
                         <span
                           className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
                             item.flavor === 'Coffee Clash'
-                              ? 'bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300'
-                              : 'bg-[#4AD0EE]/20 text-[#097B96] dark:text-[#4AD0EE]'
+                              ? 'bg-[#6D482D]/15 text-[#6D482D] dark:bg-amber-500/20 dark:text-amber-300'
+                              : 'bg-[#54C29F]/20 text-[#1B7F60] dark:text-[#54C29F]'
                           }`}
                         >
                           {item.flavor || 'Cool Mint'}
@@ -129,7 +124,7 @@ export default function CartDrawer() {
                       </div>
 
                       <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                        40mg Natural Caffeine
+                        10 Strips • 40mg Natural Caffeine
                       </div>
 
                       <div className="flex items-center gap-2">
@@ -189,12 +184,12 @@ export default function CartDrawer() {
                     placeholder="Have a promo code?"
                     value={couponInput}
                     onChange={(e) => setCouponInput(e.target.value)}
-                    className="flex-1 px-3.5 py-2.5 bg-white dark:bg-[#111924] border border-slate-300 dark:border-white/15 rounded-xl text-xs text-[#0A121C] dark:text-white placeholder-slate-400 uppercase focus:outline-none focus:ring-2 focus:ring-[#0E92B2]"
+                    className="flex-1 px-3.5 py-2.5 bg-white dark:bg-[#111924] border border-slate-300 dark:border-white/15 rounded-xl text-xs text-[#0A121C] dark:text-white placeholder-slate-400 uppercase focus:outline-none focus:ring-2 focus:ring-[#54C29F]"
                   />
                   <button
                     type="submit"
                     disabled={isApplyingCoupon || !couponInput.trim()}
-                    className="px-4 py-2.5 rounded-xl bg-[#0A121C] text-white dark:bg-[#4AD0EE] dark:text-[#0A121C] font-bold text-xs uppercase disabled:opacity-40 cursor-pointer"
+                    className="px-4 py-2.5 rounded-xl bg-[#0A121C] text-white dark:bg-[#54C29F] dark:text-[#0A121C] font-bold text-xs uppercase disabled:opacity-40 cursor-pointer"
                   >
                     {isApplyingCoupon ? '...' : 'Apply'}
                   </button>
@@ -207,7 +202,7 @@ export default function CartDrawer() {
                       <span>Promo Applied: {appliedCoupon}</span>
                     </div>
                     <div className="text-[11px] text-emerald-600 dark:text-emerald-300">
-                      1x Pack of 5 covered 100%
+                      1x Pack of 10 covered 100%
                     </div>
                   </div>
                   <button
@@ -230,12 +225,12 @@ export default function CartDrawer() {
             {/* Totals */}
             <div className="space-y-1.5 text-xs text-slate-600 dark:text-slate-400 pt-2 border-t border-slate-200 dark:border-white/10">
               <div className="flex justify-between">
-                <span>Subtotal</span>
+                <span>Subtotal (MRP)</span>
                 <span className="text-slate-400 line-through">₹{subtotal}</span>
               </div>
               <div className="flex justify-between text-[#0A121C] dark:text-white font-semibold">
                 <span>Early Black Friday (15% OFF)</span>
-                <span className="text-[#0E92B2] dark:text-[#4AD0EE]">−₹{saleDiscountAmount}</span>
+                <span className="text-[#1F8E6B] dark:text-[#54C29F]">−₹{saleDiscountAmount}</span>
               </div>
               {appliedCoupon && couponDiscount > 0 && (
                 <div className="flex justify-between text-emerald-600 dark:text-emerald-400 font-semibold">
@@ -245,7 +240,7 @@ export default function CartDrawer() {
               )}
               <div className="flex justify-between">
                 <span>Pan-India Shipping</span>
-                <span className="text-[#0E92B2] dark:text-[#4AD0EE] font-semibold">FREE</span>
+                <span className="text-[#1F8E6B] dark:text-[#54C29F] font-semibold">FREE</span>
               </div>
               <div className="flex justify-between text-base font-extrabold text-[#0A121C] dark:text-white pt-2 border-t border-slate-200 dark:border-white/10">
                 <span>Total</span>
@@ -263,7 +258,7 @@ export default function CartDrawer() {
               className={`w-full py-3.5 rounded-full font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm active:scale-95 ${
                 total === 0
                   ? 'bg-emerald-600 text-white hover:bg-emerald-500'
-                  : 'bg-[#0A121C] text-white hover:bg-[#172436] dark:bg-[#4AD0EE] dark:text-[#0A121C] dark:hover:bg-[#6ad9f2]'
+                  : 'bg-[#0A121C] text-white hover:bg-[#172436] dark:bg-[#54C29F] dark:text-[#0A121C] dark:hover:bg-[#6ad4b2]'
               }`}
             >
               <span>{total === 0 ? 'Complete Order • ₹0' : `Checkout Now • ₹${total}`}</span>

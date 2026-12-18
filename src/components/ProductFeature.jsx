@@ -35,9 +35,9 @@ export default function ProductFeature() {
       className="scroll-mt-24 py-14 sm:py-20 px-4 sm:px-6 bg-[#F7F9FB] dark:bg-[#080D14] text-[#0A121C] dark:text-slate-100 border-t border-slate-200/80 dark:border-white/[0.08] transition-colors duration-200"
     >
       <div className="max-w-6xl mx-auto space-y-10">
-        {/* NeuroGum-inspired Clean Ingredients Header */}
+        {/* Clean Ingredients Header */}
         <div className="text-center max-w-2xl mx-auto space-y-2.5">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#0E92B2] dark:text-[#4AD0EE]">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#1F8E6B] dark:text-[#54C29F]">
             Ingredients
           </span>
           <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0A121C] dark:text-white leading-tight">
@@ -48,7 +48,7 @@ export default function ProductFeature() {
           </p>
         </div>
 
-        {/* 4 Ingredient Cards in Conversational Non-AI Tone */}
+        {/* 4 Ingredient Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {ingredients.map((item, idx) => (
             <div
@@ -61,7 +61,7 @@ export default function ProductFeature() {
                     {item.name}
                   </h3>
                 </div>
-                <span className="inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-[#4AD0EE]/15 text-[#097B96] dark:text-[#4AD0EE]">
+                <span className="inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-[#54C29F]/15 text-[#1B7F60] dark:text-[#54C29F]">
                   {item.dose}
                 </span>
                 <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -72,19 +72,19 @@ export default function ProductFeature() {
           ))}
         </div>
 
-        {/* Bottom Packaging Specs & Usage Bar */}
+        {/* Exact Packaging Label Info */}
         <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#0F1722] border border-slate-200/80 dark:border-white/[0.08] flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs">
           <div className="space-y-1">
             <span className="font-bold text-[#0A121C] dark:text-white">
-              Directions & Nutrition Label:
+              Directions & Nutrition Label (10 Strips):
             </span>
             <p className="text-slate-600 dark:text-slate-300">
-              Place one strip on your tongue—dissolves in 30s. Sugar 0g • Energy • Focus • Mind • Endurance.
+              Place 1 strip on tongue. Dissolves in 30 seconds. 0g Sugar • Energy • Focus • Sharp • MRP ₹469 (Incl. of all taxes).
             </p>
           </div>
 
-          <div className="flex items-center gap-3 text-[11px] font-semibold text-slate-600 dark:text-slate-300 shrink-0">
-            <span className="inline-flex items-center gap-1.5 text-[#0E92B2] dark:text-[#4AD0EE]">
+          <div className="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-slate-600 dark:text-slate-300 shrink-0">
+            <span className="inline-flex items-center gap-1.5 text-[#1F8E6B] dark:text-[#54C29F]">
               <ShieldCheck className="w-4 h-4" />
               FSSAI Lic. 11220302000169
             </span>

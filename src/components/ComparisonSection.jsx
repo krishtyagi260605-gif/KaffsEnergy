@@ -29,7 +29,7 @@ export default function ComparisonSection() {
     },
     {
       feature: 'Cost Per Serving',
-      kaffs: '₹33.90 – ₹39.00',
+      kaffs: '₹39.90 / strip',
       energyDrinks: '₹125 – ₹160',
       beverages: '₹150 – ₹260',
     },
@@ -42,7 +42,7 @@ export default function ComparisonSection() {
     >
       <div className="max-w-5xl mx-auto space-y-8">
         <div className="text-center space-y-2 max-w-xl mx-auto">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#0E92B2] dark:text-[#4AD0EE]">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#1F8E6B] dark:text-[#54C29F]">
             Smarter Energy
           </span>
           <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0A121C] dark:text-white">
@@ -57,7 +57,7 @@ export default function ComparisonSection() {
                 <th className="p-4 font-bold uppercase text-slate-500 dark:text-slate-400 w-1/3">
                   Comparison
                 </th>
-                <th className="p-4 font-extrabold text-sm text-[#0A121C] dark:text-white bg-[#4AD0EE]/15 dark:bg-[#4AD0EE]/15 border-x border-[#0E92B2]/20 dark:border-[#4AD0EE]/25 text-center w-1/4">
+                <th className="p-4 font-extrabold text-sm text-[#0A121C] dark:text-white bg-[#54C29F]/15 dark:bg-[#54C29F]/15 border-x border-[#1F8E6B]/20 dark:border-[#54C29F]/25 text-center w-1/4">
                   KAFF'S Strips
                 </th>
                 <th className="p-4 font-bold uppercase text-slate-500 dark:text-slate-400 text-center w-1/5">
@@ -74,7 +74,7 @@ export default function ComparisonSection() {
                   <td className="p-4 font-semibold text-[#0A121C] dark:text-white">
                     {row.feature}
                   </td>
-                  <td className="p-4 font-bold text-[#097B96] dark:text-[#4AD0EE] bg-[#4AD0EE]/10 dark:bg-[#4AD0EE]/[0.08] border-x border-[#0E92B2]/15 dark:border-[#4AD0EE]/20 text-center">
+                  <td className="p-4 font-bold text-[#1B7F60] dark:text-[#54C29F] bg-[#54C29F]/10 dark:bg-[#54C29F]/[0.08] border-x border-[#1F8E6B]/15 dark:border-[#54C29F]/20 text-center">
                     <span className="inline-flex items-center justify-center gap-1.5">
                       <Check className="w-3.5 h-3.5 shrink-0" />
                       <span>{row.kaffs}</span>

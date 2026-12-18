@@ -121,6 +121,11 @@
   will-change: transform;
 }
 
+.animate-kaffs-levitate-alt {
+  animation: kaffs-levitate 3.4s ease-in-out 0.65s infinite;
+  will-change: transform;
+}
+
 .animate-kaffs-shadow {
   animation: kaffs-shadow-breathe 3.4s ease-in-out infinite;
   will-change: transform, opacity;
@@ -165,6 +170,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animate-kaffs-levitate,
+  .animate-kaffs-levitate-alt,
   .animate-kaffs-shadow,
   .animate-kaffs-glow,
   .animate-kaffs-rays,

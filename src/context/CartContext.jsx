@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { PACK_10_MRP, PACK_10_STRIPS } from '../data/packaging';
 
-// Early Black Friday Sale: flat 15% off on all orders — applied automatically
+// Early Black Friday Sale: flat 15% off on all orders — applied automatically (₹469 -> ₹399)
 const SALE_DISCOUNT_PERCENT = 15;
 
 const defaultContext = {
@@ -32,7 +33,17 @@ export function CartProvider({ children }) {
   const [cartItems, setCartItems] = useState(() => {
     try {
       const saved = localStorage.getItem('kaffs_cart');
-      return saved ? JSON.parse(saved) : [];
+      if (!saved) return [];
+      const parsed = JSON.parse(saved);
+      if (!Array.isArray(parsed)) return [];
+      // Filter out discontinued 5-pack entries and normalize Pack of 10 MRP to ₹469
+      return parsed
+        .filter((item) => item && item.packSize === 10)
+        .map((item) => ({
+          ...item,
+          price: PACK_10_MRP,
+          stripCount: PACK_10_STRIPS,
+        }));
     } catch (e) {
       return [];
     }
@@ -65,10 +76,12 @@ export function CartProvider({ children }) {
     } catch (e) {}
   }, [appliedCoupon]);
 
-  const addToCart = (product, packSize, flavor, price) => {
+  const addToCart = (product, packSize = PACK_10_STRIPS, flavor = 'Cool Mint', price = PACK_10_MRP) => {
     const selectedFlavor = flavor || 'Cool Mint';
+    const normalizedPack = PACK_10_STRIPS;
+    const normalizedPrice = price || PACK_10_MRP;
     setCartItems((prev) => {
-      const itemId = `${product.id}-${packSize}-${selectedFlavor}`;
+      const itemId = `${product.id}-${normalizedPack}-${selectedFlavor}`;
       const existing = prev.find((item) => item.id === itemId);
       if (existing) {
         return prev.map((item) =>
@@ -82,13 +95,13 @@ export function CartProvider({ children }) {
           productId: product.id,
           name: "KAFF'S energy",
           caffeine: '40mg',
-          packSize: packSize,
-          stripCount: packSize,
+          packSize: normalizedPack,
+          stripCount: normalizedPack,
           flavor: selectedFlavor,
-          price: price,
+          price: normalizedPrice,
           quantity: 1,
-          badge: packSize === 10 ? 'BEST VALUE' : 'STARTER PACK',
-          color: selectedFlavor === 'Coffee Clash' ? 'amber' : 'cyan',
+          badge: '10 STRIPS PACK',
+          color: selectedFlavor === 'Coffee Clash' ? 'brown' : 'mint',
         },
       ];
     });
@@ -115,25 +128,18 @@ export function CartProvider({ children }) {
     setCartItems([]);
   };
 
-  // Subtotal from cart items
   const subtotal = cartItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
-  
-  // Free delivery across India
   const shippingFee = 0;
+  const saleDiscountAmount =
+    cartItems.length > 0 ? Math.round(subtotal * (SALE_DISCOUNT_PERCENT / 100)) : 0;
 
-  // Auto-applied 15% Early Black Friday sale discount
-  const saleDiscountAmount = cartItems.length > 0 ? Math.round(subtotal * (SALE_DISCOUNT_PERCENT / 100)) : 0;
-
-  // Coupon evaluation
   let couponDiscount = 0;
   if (appliedCoupon === 'founder001') {
-    // Check if founder001 makes 1 unit of Pack of 5 100% free
-    const pack5Item = cartItems.find((item) => item.packSize === 5);
-    if (pack5Item) {
-      // In Early Black Friday Sale, 1 unit of Pack of 5 is ₹195 (sale price) or full price ₹229
-      // We deduct the post-sale price of 1 unit of Pack of 5 so that if only 1 unit is in cart, total is exactly ₹0
-      const pack5SalePrice = pack5Item.price - Math.round(pack5Item.price * (SALE_DISCOUNT_PERCENT / 100));
-      couponDiscount = pack5SalePrice;
+    const pack10Item = cartItems.find((item) => item.packSize === PACK_10_STRIPS) || cartItems[0];
+    if (pack10Item) {
+      const packSalePrice =
+        pack10Item.price - Math.round(pack10Item.price * (SALE_DISCOUNT_PERCENT / 100));
+      couponDiscount = packSalePrice;
     }
   }
 
@@ -146,21 +152,19 @@ export function CartProvider({ children }) {
     const cleanCode = code.trim().toLowerCase();
 
     if (cleanCode === 'founder001') {
-      // Check single-use claim status in localStorage and server
       const localClaimed = localStorage.getItem('kaffs_coupon_founder001_claimed');
       if (localClaimed === 'true') {
-        setCouponError('This coupon (founder001) has already been claimed and can only be used once.');
+        setCouponError('This promo code has already been used.');
         return false;
       }
 
-      // Check server API if reachable
       try {
         const res = await fetch(`/api/check-coupon?code=founder001`);
         if (res.ok) {
           const data = await res.json();
           if (data && data.claimed) {
             localStorage.setItem('kaffs_coupon_founder001_claimed', 'true');
-            setCouponError('This coupon (founder001) has already been claimed and can only be used once.');
+            setCouponError('This promo code has already been used.');
             return false;
           }
         }
@@ -168,28 +172,23 @@ export function CartProvider({ children }) {
         // Fallback to local check
       }
 
-      // Check if Pack of 5 is in the bag
-      const hasPack5 = cartItems.some((i) => i.packSize === 5);
-      if (!hasPack5) {
-        // Auto add 1 unit of Pack of 5 Cool Mint for convenience
+      if (cartItems.length === 0) {
         addToCart(
           {
-            id: 'kaffs-5',
+            id: 'kaffs-10-mint',
             name: "KAFF'S energy",
             caffeine: '40mg',
-            badge: 'STARTER PACK',
-            color: 'cyan',
           },
-          5,
+          PACK_10_STRIPS,
           'Cool Mint',
-          229
+          PACK_10_MRP
         );
       }
 
       setAppliedCoupon('founder001');
       return true;
     } else {
-      setCouponError('Invalid coupon code. Please check and try again.');
+      setCouponError('Invalid promo code. Please check and try again.');
       return false;
     }
   };
@@ -199,12 +198,8 @@ export function CartProvider({ children }) {
     setCouponError('');
   };
 
-  // Total discounts combined
   const discountAmount = saleDiscountAmount + couponDiscount;
-  
-  // Final total payable (never negative)
   const total = Math.max(0, subtotal + shippingFee - discountAmount);
-
   const totalItemCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
 
   return (

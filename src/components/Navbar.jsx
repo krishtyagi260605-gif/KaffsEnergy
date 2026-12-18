@@ -34,13 +34,13 @@ export default function Navbar() {
 
   return (
     <div className="fixed top-0 left-0 right-0 z-50">
-      {/* Slim Announcement Bar */}
+      {/* Announcement Bar */}
       <div className="bg-[#0A121C] text-slate-200 dark:bg-[#05080D] py-1.5 px-4 text-center border-b border-white/10">
         <div className="max-w-6xl mx-auto flex items-center justify-center gap-2 text-[11px] sm:text-xs font-medium">
-          <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#4AD0EE]" />
-          <span className="font-semibold text-white">Early Black Friday Sale: 15% OFF</span>
-          <span className="hidden sm:inline text-slate-400">
-            — Pack of 5 at ₹195 • Pack of 10 at ₹339 • Free Pan-India Delivery
+          <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#54C29F]" />
+          <span className="font-semibold text-white">Early Black Friday — 15% OFF</span>
+          <span className="hidden sm:inline text-slate-300">
+            • 10-Strip Pack at ₹399 (MRP ₹469) • Free Pan-India Delivery
           </span>
         </div>
       </div>
@@ -50,11 +50,11 @@ export default function Navbar() {
         className={`transition-all duration-200 ${
           scrolled
             ? 'bg-white/95 dark:bg-[#080D14]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-white/10 py-3 shadow-sm'
-            : 'bg-[#F7F9FB]/85 dark:bg-[#080D14]/85 backdrop-blur-md border-b border-slate-200/50 dark:border-white/[0.06] py-3.5'
+            : 'bg-white/85 dark:bg-[#080D14]/85 backdrop-blur-md border-b border-slate-200/50 dark:border-white/[0.06] py-3.5'
         }`}
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
-          {/* Brand Logo from Shared Logo Set */}
+          {/* Official Brand Logo */}
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             className="flex items-center cursor-pointer active:scale-95 transition-transform shrink-0"
@@ -72,7 +72,7 @@ export default function Navbar() {
             />
           </button>
 
-          {/* Desktop Navigation — Clean & Simple */}
+          {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-7 text-xs font-semibold text-slate-600 dark:text-slate-300">
             <button
               onClick={() => scrollToSection('situations')}
@@ -84,8 +84,8 @@ export default function Navbar() {
               onClick={() => scrollToSection('shop')}
               className="hover:text-[#0A121C] dark:hover:text-white transition-colors cursor-pointer py-1 flex items-center gap-1.5"
             >
-              <span>Shop</span>
-              <span className="px-1.5 py-0.5 rounded bg-[#4AD0EE]/15 text-[#0C8BA8] dark:text-[#4AD0EE] text-[10px] font-bold">
+              <span>Shop Pack</span>
+              <span className="px-1.5 py-0.5 rounded bg-[#54C29F]/15 text-[#1B7F60] dark:text-[#54C29F] text-[10px] font-bold">
                 15% OFF
               </span>
             </button>
@@ -112,7 +112,6 @@ export default function Navbar() {
 
           {/* Right Utility Actions */}
           <div className="flex items-center gap-2 sm:gap-2.5">
-            {/* Theme Mode Toggle (Auto / Light / Dark) */}
             <button
               onClick={cycleTheme}
               className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-slate-200 dark:border-white/15 bg-white dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-white/25 transition-all cursor-pointer text-[11px] font-semibold"
@@ -120,16 +119,15 @@ export default function Navbar() {
               aria-label="Toggle color theme"
             >
               {theme === 'system' ? (
-                <Monitor className="w-3.5 h-3.5 text-[#0EA5C6] dark:text-[#4AD0EE]" />
+                <Monitor className="w-3.5 h-3.5 text-[#1F8E6B] dark:text-[#54C29F]" />
               ) : effectiveTheme === 'dark' ? (
-                <Moon className="w-3.5 h-3.5 text-[#4AD0EE]" />
+                <Moon className="w-3.5 h-3.5 text-[#54C29F]" />
               ) : (
                 <Sun className="w-3.5 h-3.5 text-amber-500" />
               )}
               <span className="hidden sm:inline">{themeLabel}</span>
             </button>
 
-            {/* Cart Bag */}
             <button
               onClick={() => setIsCartOpen(true)}
               className="relative p-2 rounded-full border border-slate-200 dark:border-white/15 bg-white dark:bg-white/[0.06] text-[#0A121C] dark:text-white hover:border-slate-300 dark:hover:border-white/25 transition-all cursor-pointer flex items-center justify-center active:scale-95"
@@ -137,21 +135,19 @@ export default function Navbar() {
             >
               <ShoppingBag className="w-4 h-4" />
               {totalItemCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-[#0EA5C6] dark:bg-[#4AD0EE] text-white dark:text-[#0A121C] text-[10px] font-extrabold rounded-full flex items-center justify-center shadow-sm">
+                <span className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-[#54C29F] text-[#0A121C] text-[10px] font-extrabold rounded-full flex items-center justify-center shadow-sm">
                   {totalItemCount}
                 </span>
               )}
             </button>
 
-            {/* Primary Order Button */}
             <button
               onClick={() => scrollToSection('shop')}
-              className="hidden sm:inline-flex items-center px-4 py-2 rounded-full font-bold text-xs bg-[#0A121C] text-white hover:bg-[#172436] dark:bg-[#4AD0EE] dark:text-[#0A121C] dark:hover:bg-[#6ad9f2] transition-all cursor-pointer active:scale-95 shadow-xs"
+              className="hidden sm:inline-flex items-center px-4 py-2 rounded-full font-bold text-xs bg-[#0A121C] text-white hover:bg-[#172436] dark:bg-[#54C29F] dark:text-[#0A121C] dark:hover:bg-[#6ad4b2] transition-all cursor-pointer active:scale-95 shadow-xs"
             >
-              Order Now
+              Order Now — ₹399
             </button>
 
-            {/* Mobile Menu Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="md:hidden p-2 rounded-full border border-slate-200 dark:border-white/15 bg-white dark:bg-white/[0.06] text-[#0A121C] dark:text-white"
@@ -173,8 +169,8 @@ export default function Navbar() {
                 onClick={() => scrollToSection('shop')}
                 className="text-left py-2.5 flex items-center justify-between"
               >
-                <span>Shop Packs</span>
-                <span className="text-xs text-[#0C8BA8] dark:text-[#4AD0EE] font-bold">15% OFF</span>
+                <span>Shop Pack (10 Strips)</span>
+                <span className="text-xs text-[#1B7F60] dark:text-[#54C29F] font-bold">15% OFF</span>
               </button>
               <button
                 onClick={() => scrollToSection('reviews')}
@@ -200,7 +196,7 @@ export default function Navbar() {
                     onClick={() => setTheme(mode)}
                     className={`px-2.5 py-1 rounded-full text-[11px] font-semibold capitalize transition-all ${
                       theme === mode
-                        ? 'bg-[#0A121C] text-white dark:bg-[#4AD0EE] dark:text-[#0A121C]'
+                        ? 'bg-[#0A121C] text-white dark:bg-[#54C29F] dark:text-[#0A121C]'
                         : 'text-slate-600 dark:text-slate-300'
                     }`}
                   >
@@ -212,9 +208,9 @@ export default function Navbar() {
 
             <button
               onClick={() => scrollToSection('shop')}
-              className="w-full py-3 rounded-full font-bold text-xs uppercase tracking-wider bg-[#0A121C] text-white dark:bg-[#4AD0EE] dark:text-[#0A121C]"
+              className="w-full py-3 rounded-full font-bold text-xs uppercase tracking-wider bg-[#0A121C] text-white dark:bg-[#54C29F] dark:text-[#0A121C]"
             >
-              Order Now — From ₹195
+              Order Now — ₹399
             </button>
           </div>
         )}

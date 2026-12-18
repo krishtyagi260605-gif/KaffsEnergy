@@ -56,7 +56,7 @@ export default function App() {
   return (
     <ThemeProvider>
       <CartProvider>
-        <div className="min-h-screen bg-[#F7F9FB] dark:bg-[#080D14] text-[#0A121C] dark:text-slate-100 font-sans selection:bg-[#4AD0EE] selection:text-[#0A121C] transition-colors duration-200">
+        <div className="min-h-screen bg-[#F7F9FB] dark:bg-[#080D14] text-[#0A121C] dark:text-slate-100 font-sans selection:bg-[#54C29F] selection:text-[#0A121C] transition-colors duration-200">
           <Navbar />
           <HeroSection />
           <SituationsSection />

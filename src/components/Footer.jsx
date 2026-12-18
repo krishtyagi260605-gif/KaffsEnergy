@@ -40,7 +40,7 @@ export default function Footer() {
             By ordering on <strong>kaffsenergy.shop</strong>, you agree to our batch production & product terms:
           </p>
           <p>
-            Batch 001 pre-orders dispatch within 2–3 weeks with courier tracking via SMS and WhatsApp. Each strip contains 40mg caffeine (adults 18+ only; not for children, pregnant, or lactating women).
+            Pack of 10 Strips is priced at ₹399 (MRP ₹469 incl. of all taxes) during Batch 001. Orders dispatch in our 350 GSM pocket box with SMS/WhatsApp tracking. Each strip contains 40mg caffeine (adults 18+ only; not for children, pregnant, or lactating women).
           </p>
         </div>
       ),
@@ -100,23 +100,23 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2 text-xs font-medium">
               <li>
-                <button onClick={() => scrollTo('situations')} className="hover:text-[#0E92B2] dark:hover:text-[#4AD0EE] cursor-pointer">
+                <button onClick={() => scrollTo('situations')} className="hover:text-[#1F8E6B] dark:hover:text-[#54C29F] cursor-pointer">
                   Why Strips
                 </button>
               </li>
               <li>
-                <button onClick={() => scrollTo('shop')} className="hover:text-[#0E92B2] dark:hover:text-[#4AD0EE] cursor-pointer">
-                  Shop Packs (15% OFF)
+                <button onClick={() => scrollTo('shop')} className="hover:text-[#1F8E6B] dark:hover:text-[#54C29F] cursor-pointer">
+                  Shop Pack of 10 (15% OFF)
                 </button>
               </li>
               <li>
-                <button onClick={() => scrollTo('reviews')} className="hover:text-[#0E92B2] dark:hover:text-[#4AD0EE] cursor-pointer">
+                <button onClick={() => scrollTo('reviews')} className="hover:text-[#1F8E6B] dark:hover:text-[#54C29F] cursor-pointer">
                   Customer Reviews (★ 4.9)
                 </button>
               </li>
               <li>
-                <button onClick={() => scrollTo('specifications')} className="hover:text-[#0E92B2] dark:hover:text-[#4AD0EE] cursor-pointer">
-                  Formula & Nutrition Facts
+                <button onClick={() => scrollTo('specifications')} className="hover:text-[#1F8E6B] dark:hover:text-[#54C29F] cursor-pointer">
+                  Ingredients & Label
                 </button>
               </li>
             </ul>
@@ -128,30 +128,30 @@ export default function Footer() {
               Policies
             </h4>
             <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-medium">
-              <button onClick={() => setActivePolicy('privacy')} className="hover:text-[#0E92B2] dark:hover:text-[#4AD0EE] cursor-pointer">
+              <button onClick={() => setActivePolicy('privacy')} className="hover:text-[#1F8E6B] dark:hover:text-[#54C29F] cursor-pointer">
                 Privacy Policy
               </button>
-              <button onClick={() => setActivePolicy('terms')} className="hover:text-[#0E92B2] dark:hover:text-[#4AD0EE] cursor-pointer">
+              <button onClick={() => setActivePolicy('terms')} className="hover:text-[#1F8E6B] dark:hover:text-[#54C29F] cursor-pointer">
                 Terms of Service
               </button>
-              <button onClick={() => setActivePolicy('shipping')} className="hover:text-[#0E92B2] dark:hover:text-[#4AD0EE] cursor-pointer">
+              <button onClick={() => setActivePolicy('shipping')} className="hover:text-[#1F8E6B] dark:hover:text-[#54C29F] cursor-pointer">
                 Shipping Policy
               </button>
-              <button onClick={() => setActivePolicy('returns')} className="hover:text-[#0E92B2] dark:hover:text-[#4AD0EE] cursor-pointer">
+              <button onClick={() => setActivePolicy('returns')} className="hover:text-[#1F8E6B] dark:hover:text-[#54C29F] cursor-pointer">
                 Returns Policy
               </button>
             </div>
           </div>
         </div>
 
-        {/* Compliance Line */}
+        {/* Exact New Packaging Regulatory Info */}
         <div className="pt-6 border-t border-slate-200 dark:border-white/10 space-y-2 text-[11px] text-slate-500 dark:text-slate-400">
           <p>
-            Manufactured by BonAiyu Health Pvt Ltd (FSSAI Lic. 11220302000169) • GMP Certified • Marketed by Kaffs Energy, Ghaziabad (FSSAI Reg. No. 22726701000408).
+            Manufactured by BonAiyu Health Pvt. Ltd., Bengaluru (FSSAI Lic. No.: 11220302000169) • GMP Certified • Marketed by KAFF'S Energy, Ghaziabad, UP-201017 (FSSAI Reg. No.: 22726701000403).
           </p>
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pt-1 text-slate-400 dark:text-slate-500">
             <span>© {new Date().getFullYear()} KAFF'S ENERGY. All rights reserved.</span>
-            <span>Ghaziabad, Uttar Pradesh, India</span>
+            <span>Ghaziabad, UP-201017, India</span>
           </div>
         </div>
       </div>
@@ -162,7 +162,7 @@ export default function Footer() {
           <div className="bg-white dark:bg-[#0F1722] border border-slate-200 dark:border-white/10 rounded-3xl max-w-lg w-full max-h-[85vh] overflow-y-auto p-6 space-y-4 shadow-2xl relative">
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-3">
               <div className="flex items-center gap-2 text-[#0A121C] dark:text-white">
-                <ShieldCheck className="w-4 h-4 text-[#0E92B2] dark:text-[#4AD0EE]" />
+                <ShieldCheck className="w-4 h-4 text-[#1F8E6B] dark:text-[#54C29F]" />
                 <h3 className="text-base font-bold">{policies[activePolicy].title}</h3>
               </div>
               <button

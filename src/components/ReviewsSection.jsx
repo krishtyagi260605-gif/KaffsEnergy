@@ -134,7 +134,7 @@ export default function ReviewsSection() {
 
           <button
             onClick={() => setIsModalOpen(true)}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold bg-[#0A121C] text-white hover:bg-[#172436] dark:bg-[#4AD0EE] dark:text-[#0A121C] dark:hover:bg-[#6ad9f2] transition-all cursor-pointer shrink-0 self-start sm:self-auto"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold bg-[#0A121C] text-white hover:bg-[#172436] dark:bg-[#54C29F] dark:text-[#0A121C] dark:hover:bg-[#6ad4b2] transition-all cursor-pointer shrink-0 self-start sm:self-auto"
           >
             <MessageSquare className="w-3.5 h-3.5" />
             <span>Write a Review</span>
@@ -208,7 +208,7 @@ export default function ReviewsSection() {
 
             {submittedMessage ? (
               <div className="py-8 text-center space-y-3">
-                <div className="w-11 h-11 rounded-full bg-[#4AD0EE]/20 text-[#0E92B2] dark:text-[#4AD0EE] flex items-center justify-center mx-auto">
+                <div className="w-11 h-11 rounded-full bg-[#54C29F]/20 text-[#1F8E6B] dark:text-[#54C29F] flex items-center justify-center mx-auto">
                   <Check className="w-5 h-5" />
                 </div>
                 <p className="text-sm font-bold text-[#0A121C] dark:text-white">
@@ -248,21 +248,21 @@ export default function ReviewsSection() {
                     placeholder="Your Name *"
                     value={formData.author}
                     onChange={(e) => setFormData({ ...formData, author: e.target.value })}
-                    className="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-white/[0.04] text-[#0A121C] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0E92B2]"
+                    className="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-white/[0.04] text-[#0A121C] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#54C29F]"
                   />
                   <input
                     type="text"
                     placeholder="City (e.g. Pune)"
                     value={formData.location}
                     onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                    className="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-white/[0.04] text-[#0A121C] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0E92B2]"
+                    className="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-white/[0.04] text-[#0A121C] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#54C29F]"
                   />
                 </div>
 
                 <select
                   value={formData.flavor}
                   onChange={(e) => setFormData({ ...formData, flavor: e.target.value })}
-                  className="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-white/[0.04] text-[#0A121C] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0E92B2]"
+                  className="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-white/[0.04] text-[#0A121C] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#54C29F]"
                 >
                   <option value="Cool Mint">Cool Mint</option>
                   <option value="Coffee Clash">Coffee Clash</option>
@@ -274,12 +274,12 @@ export default function ReviewsSection() {
                   placeholder="Share your honest thoughts *"
                   value={formData.content}
                   onChange={(e) => setFormData({ ...formData, content: e.target.value })}
-                  className="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-white/[0.04] text-[#0A121C] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0E92B2] resize-none"
+                  className="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-white/[0.04] text-[#0A121C] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#54C29F] resize-none"
                 />
 
                 <button
                   type="submit"
-                  className="w-full py-3 rounded-full font-bold text-xs uppercase tracking-wider bg-[#0A121C] text-white dark:bg-[#4AD0EE] dark:text-[#0A121C] cursor-pointer"
+                  className="w-full py-3 rounded-full font-bold text-xs uppercase tracking-wider bg-[#0A121C] text-white dark:bg-[#54C29F] dark:text-[#0A121C] cursor-pointer"
                 >
                   Submit Review
                 </button>

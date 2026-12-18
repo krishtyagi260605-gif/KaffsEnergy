@@ -6,7 +6,7 @@ export default function HowItWorks() {
       num: '01',
       title: 'Peel a strip',
       timing: 'Instant',
-      description: 'Slide a single moisture-sealed strip out of the pocket box.',
+      description: 'Slide a single moisture-sealed strip from your pocket box or metal tin.',
     },
     {
       num: '02',
@@ -35,7 +35,7 @@ export default function HowItWorks() {
     >
       <div className="max-w-6xl mx-auto space-y-10">
         <div className="max-w-xl space-y-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#0E92B2] dark:text-[#4AD0EE]">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#1F8E6B] dark:text-[#54C29F]">
             How It Works
           </span>
           <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0A121C] dark:text-white leading-tight">
@@ -50,7 +50,7 @@ export default function HowItWorks() {
               className="p-6 rounded-2xl bg-white dark:bg-[#0F1722] border border-slate-200/80 dark:border-white/[0.08] space-y-3"
             >
               <div className="flex items-center justify-between">
-                <span className="text-xs font-black px-2.5 py-1 rounded-lg bg-[#4AD0EE]/15 text-[#097B96] dark:text-[#4AD0EE]">
+                <span className="text-xs font-black px-2.5 py-1 rounded-lg bg-[#54C29F]/15 text-[#1B7F60] dark:text-[#54C29F]">
                   {s.num}
                 </span>
                 <span className="text-[11px] font-mono font-semibold text-slate-500 dark:text-slate-400">

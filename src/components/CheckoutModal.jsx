@@ -55,7 +55,7 @@ export default function CheckoutModal() {
               cfOrderId: data.cf_order_id,
               backerNumber: Math.floor(715 + Math.random() * 20),
               method: 'Instant UPI (Cashfree Secured)',
-              amount: data.order_amount || 195,
+              amount: data.order_amount || 399,
               status: isPaid ? 'PAID & VERIFIED' : data.order_status || 'CONFIRMED',
               name: data.customer_details?.customer_name || 'Valued Backer',
               phone: data.customer_details?.customer_phone || '',
@@ -69,7 +69,7 @@ export default function CheckoutModal() {
               id: urlOrderId.toUpperCase(),
               backerNumber: Math.floor(715 + Math.random() * 20),
               method: 'Instant UPI (Cashfree Secured)',
-              amount: 195,
+              amount: 399,
               status: 'PAID & VERIFIED',
             });
             setIsSuccess(true);
@@ -118,7 +118,7 @@ export default function CheckoutModal() {
                 customer_phone: formData.phone,
               }),
             }).catch(console.warn);
-          } catch (err) {}
+          } catch (err) { }
         }
 
         const freeOrderDetails = {
@@ -148,7 +148,7 @@ export default function CheckoutModal() {
           amount: 0,
           payment_status: 'PAID (FOUNDER VOUCHER)',
           delivery_status: 'UNDELIVERED',
-          notes: 'Claimed via single-use coupon founder001 (100% Free Pack of 5)',
+          notes: 'Claimed via single-use coupon founder001 (100% Free Pack of 10)',
         };
 
         try {
@@ -301,7 +301,7 @@ export default function CheckoutModal() {
             {/* Top Bar */}
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-3.5">
               <div className="flex items-center gap-2">
-                <Lock className="w-3.5 h-3.5 text-[#0E92B2] dark:text-[#4AD0EE]" />
+                <Lock className="w-3.5 h-3.5 text-[#1F8E6B] dark:text-[#54C29F]" />
                 <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
                   256-Bit Encrypted Checkout
                 </span>
@@ -362,19 +362,19 @@ export default function CheckoutModal() {
                         handleApplyCouponInModal(e);
                       }
                     }}
-                    className="flex-1 px-3 py-2 bg-white dark:bg-black/40 border border-slate-300 dark:border-white/15 rounded-xl text-xs text-[#0A121C] dark:text-white placeholder-slate-400 uppercase focus:outline-none focus:ring-2 focus:ring-[#0E92B2]"
+                    className="flex-1 px-3 py-2 bg-white dark:bg-black/40 border border-slate-300 dark:border-white/15 rounded-xl text-xs text-[#0A121C] dark:text-white placeholder-slate-400 uppercase focus:outline-none focus:ring-2 focus:ring-[#54C29F]"
                   />
                   <button
                     type="button"
                     onClick={handleApplyCouponInModal}
-                    className="px-4 py-2 rounded-xl bg-[#0A121C] text-white dark:bg-[#4AD0EE] dark:text-[#0A121C] font-bold text-xs uppercase cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-[#0A121C] text-white dark:bg-[#54C29F] dark:text-[#0A121C] font-bold text-xs uppercase cursor-pointer"
                   >
                     Apply
                   </button>
                 </div>
               ) : (
                 <div className="flex items-center justify-between text-xs text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 px-3 py-2 rounded-xl">
-                  <span>1x Pack of 5 covered 100%</span>
+                  <span>1x Pack of 10 covered 100%</span>
                   <button
                     type="button"
                     onClick={removeCoupon}
@@ -411,7 +411,7 @@ export default function CheckoutModal() {
                     autoComplete="name"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="px-3.5 py-2.5 bg-[#F7F9FB] dark:bg-white/[0.04] border border-slate-300 dark:border-white/10 rounded-xl text-sm text-[#0A121C] dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E92B2]"
+                    className="px-3.5 py-2.5 bg-[#F7F9FB] dark:bg-white/[0.04] border border-slate-300 dark:border-white/10 rounded-xl text-sm text-[#0A121C] dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#54C29F]"
                   />
                   <input
                     type="tel"
@@ -421,7 +421,7 @@ export default function CheckoutModal() {
                     placeholder="WhatsApp Phone Number"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="px-3.5 py-2.5 bg-[#F7F9FB] dark:bg-white/[0.04] border border-slate-300 dark:border-white/10 rounded-xl text-sm text-[#0A121C] dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E92B2]"
+                    className="px-3.5 py-2.5 bg-[#F7F9FB] dark:bg-white/[0.04] border border-slate-300 dark:border-white/10 rounded-xl text-sm text-[#0A121C] dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#54C29F]"
                   />
                 </div>
                 <input
@@ -431,7 +431,7 @@ export default function CheckoutModal() {
                   placeholder="Email Address"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full px-3.5 py-2.5 bg-[#F7F9FB] dark:bg-white/[0.04] border border-slate-300 dark:border-white/10 rounded-xl text-sm text-[#0A121C] dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E92B2]"
+                  className="w-full px-3.5 py-2.5 bg-[#F7F9FB] dark:bg-white/[0.04] border border-slate-300 dark:border-white/10 rounded-xl text-sm text-[#0A121C] dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#54C29F]"
                 />
                 <input
                   type="text"
@@ -440,7 +440,7 @@ export default function CheckoutModal() {
                   placeholder="House No, Street, Locality"
                   value={formData.address}
                   onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                  className="w-full px-3.5 py-2.5 bg-[#F7F9FB] dark:bg-white/[0.04] border border-slate-300 dark:border-white/10 rounded-xl text-sm text-[#0A121C] dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E92B2]"
+                  className="w-full px-3.5 py-2.5 bg-[#F7F9FB] dark:bg-white/[0.04] border border-slate-300 dark:border-white/10 rounded-xl text-sm text-[#0A121C] dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#54C29F]"
                 />
                 <div className="grid grid-cols-2 gap-2">
                   <input
@@ -450,7 +450,7 @@ export default function CheckoutModal() {
                     placeholder="City"
                     value={formData.city}
                     onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                    className="px-3.5 py-2.5 bg-[#F7F9FB] dark:bg-white/[0.04] border border-slate-300 dark:border-white/10 rounded-xl text-sm text-[#0A121C] dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E92B2]"
+                    className="px-3.5 py-2.5 bg-[#F7F9FB] dark:bg-white/[0.04] border border-slate-300 dark:border-white/10 rounded-xl text-sm text-[#0A121C] dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#54C29F]"
                   />
                   <input
                     type="text"
@@ -460,7 +460,7 @@ export default function CheckoutModal() {
                     placeholder="PIN Code"
                     value={formData.pincode}
                     onChange={(e) => setFormData({ ...formData, pincode: e.target.value })}
-                    className="px-3.5 py-2.5 bg-[#F7F9FB] dark:bg-white/[0.04] border border-slate-300 dark:border-white/10 rounded-xl text-sm text-[#0A121C] dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E92B2]"
+                    className="px-3.5 py-2.5 bg-[#F7F9FB] dark:bg-white/[0.04] border border-slate-300 dark:border-white/10 rounded-xl text-sm text-[#0A121C] dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#54C29F]"
                   />
                 </div>
               </div>
@@ -472,7 +472,7 @@ export default function CheckoutModal() {
                     Complimentary Founder Pass Active
                   </div>
                   <p className="text-xs text-emerald-700 dark:text-slate-300">
-                    No payment needed. Your voucher covers 1 Pack of 5 completely.
+                    No payment needed. Your promo covers 1 Pack of 10 completely.
                   </p>
                 </div>
               ) : (
@@ -484,22 +484,20 @@ export default function CheckoutModal() {
                     <button
                       type="button"
                       onClick={() => setPaymentMethod('upi')}
-                      className={`py-2.5 px-3 rounded-xl border text-xs font-bold uppercase transition-all cursor-pointer ${
-                        paymentMethod === 'upi'
-                          ? 'bg-[#0A121C] text-white dark:bg-[#4AD0EE] dark:text-[#0A121C] border-transparent'
-                          : 'bg-[#F7F9FB] dark:bg-white/[0.03] border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400'
-                      }`}
+                      className={`py-2.5 px-3 rounded-xl border text-xs font-bold uppercase transition-all cursor-pointer ${paymentMethod === 'upi'
+                        ? 'bg-[#0A121C] text-white dark:bg-[#54C29F] dark:text-[#0A121C] border-transparent'
+                        : 'bg-[#F7F9FB] dark:bg-white/[0.03] border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400'
+                        }`}
                     >
                       Instant UPI
                     </button>
                     <button
                       type="button"
                       onClick={() => setPaymentMethod('card')}
-                      className={`py-2.5 px-3 rounded-xl border text-xs font-bold uppercase transition-all cursor-pointer ${
-                        paymentMethod === 'card'
-                          ? 'bg-[#0A121C] text-white dark:bg-[#4AD0EE] dark:text-[#0A121C] border-transparent'
-                          : 'bg-[#F7F9FB] dark:bg-white/[0.03] border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400'
-                      }`}
+                      className={`py-2.5 px-3 rounded-xl border text-xs font-bold uppercase transition-all cursor-pointer ${paymentMethod === 'card'
+                        ? 'bg-[#0A121C] text-white dark:bg-[#54C29F] dark:text-[#0A121C] border-transparent'
+                        : 'bg-[#F7F9FB] dark:bg-white/[0.03] border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400'
+                        }`}
                     >
                       Cards / NetBanking
                     </button>
@@ -516,18 +514,18 @@ export default function CheckoutModal() {
                 {saleDiscountAmount > 0 && (
                   <div className="flex justify-between text-[#0A121C] dark:text-white font-semibold">
                     <span>Early Black Friday (15% OFF):</span>
-                    <span className="text-[#0E92B2] dark:text-[#4AD0EE]">−₹{saleDiscountAmount}</span>
+                    <span className="text-[#1F8E6B] dark:text-[#54C29F]">−₹{saleDiscountAmount}</span>
                   </div>
                 )}
                 {appliedCoupon === 'founder001' && couponDiscount > 0 && (
                   <div className="flex justify-between text-emerald-600 dark:text-emerald-400 font-semibold">
-                    <span>Founder Voucher:</span>
+                    <span>Promo ({appliedCoupon}):</span>
                     <span>−₹{couponDiscount} (FREE)</span>
                   </div>
                 )}
                 <div className="flex justify-between text-slate-500">
                   <span>Shipping:</span>
-                  <span className="text-[#0E92B2] dark:text-[#4AD0EE] font-semibold">FREE</span>
+                  <span className="text-[#1F8E6B] dark:text-[#54C29F] font-semibold">FREE</span>
                 </div>
                 <div className="border-t border-slate-200 dark:border-white/10 pt-2 flex justify-between text-sm font-extrabold text-[#0A121C] dark:text-white">
                   <span>Total:</span>
@@ -540,11 +538,10 @@ export default function CheckoutModal() {
               <button
                 type="submit"
                 disabled={isProcessing}
-                className={`w-full py-3.5 rounded-full font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 shadow-md ${
-                  finalPayable === 0
-                    ? 'bg-emerald-600 text-white hover:bg-emerald-500'
-                    : 'bg-[#0A121C] text-white hover:bg-[#172436] dark:bg-[#4AD0EE] dark:text-[#0A121C] dark:hover:bg-[#6ad9f2]'
-                }`}
+                className={`w-full py-3.5 rounded-full font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 shadow-md ${finalPayable === 0
+                  ? 'bg-emerald-600 text-white hover:bg-emerald-500'
+                  : 'bg-[#0A121C] text-white hover:bg-[#172436] dark:bg-[#54C29F] dark:text-[#0A121C] dark:hover:bg-[#6ad4b2]'
+                  }`}
               >
                 {isProcessing ? (
                   <span>{finalPayable === 0 ? 'Claiming Order...' : 'Opening Checkout...'}</span>
@@ -559,19 +556,19 @@ export default function CheckoutModal() {
               </button>
 
               <div className="flex items-center justify-center gap-1.5 text-[11px] text-slate-500">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#0E92B2] dark:text-[#4AD0EE]" />
+                <ShieldCheck className="w-3.5 h-3.5 text-[#1F8E6B] dark:text-[#54C29F]" />
                 <span>Secured by Cashfree • Pan-India Free Shipping</span>
               </div>
             </form>
           </div>
         ) : (
           <div className="text-center py-6 space-y-5">
-            <div className="w-14 h-14 rounded-full border-2 border-[#0E92B2] dark:border-[#4AD0EE] text-[#0E92B2] dark:text-[#4AD0EE] flex items-center justify-center mx-auto">
+            <div className="w-14 h-14 rounded-full border-2 border-[#1F8E6B] dark:border-[#54C29F] text-[#1F8E6B] dark:text-[#54C29F] flex items-center justify-center mx-auto">
               <Check className="w-7 h-7" />
             </div>
 
             <div className="space-y-1.5">
-              <span className="inline-block px-3 py-1 rounded-full bg-[#4AD0EE]/15 text-[#097B96] dark:text-[#4AD0EE] text-[11px] font-bold uppercase">
+              <span className="inline-block px-3 py-1 rounded-full bg-[#54C29F]/15 text-[#1B7F60] dark:text-[#54C29F] text-[11px] font-bold uppercase">
                 {completedOrder?.amount === 0 ? 'Founder Pass Redeemed' : 'Pre-Order Confirmed'}
               </span>
               <h3 className="text-2xl font-extrabold text-[#0A121C] dark:text-white">
@@ -589,7 +586,7 @@ export default function CheckoutModal() {
               </div>
               <div className="flex justify-between">
                 <span>Amount Paid:</span>
-                <span className="font-bold text-[#0E92B2] dark:text-[#4AD0EE]">
+                <span className="font-bold text-[#1F8E6B] dark:text-[#54C29F]">
                   {completedOrder?.amount === 0 ? '₹0 (FREE)' : `₹${completedOrder?.amount}`}
                 </span>
               </div>
@@ -603,8 +600,8 @@ export default function CheckoutModal() {
               <a
                 href={`https://wa.me/919315060525?text=${encodeURIComponent(
                   completedOrder?.amount === 0
-                    ? `Hi KAFF'S Energy! I just claimed my FREE Founder Pass Pack of 5 (Order ${completedOrder?.id || ''}) using coupon founder001. Please confirm my dispatch!`
-                    : `Hi KAFF'S Energy! I just completed my pre-order ${completedOrder?.id || ''} for ₹${completedOrder?.amount || 195}. Please share my confirmation receipt!`
+                    ? `Hi KAFF'S Energy! I just claimed my FREE Pack of 10 (Order ${completedOrder?.id || ''}). Please confirm my dispatch!`
+                    : `Hi KAFF'S Energy! I just completed my pre-order ${completedOrder?.id || ''} for ₹${completedOrder?.amount || 399}. Please share my confirmation receipt!`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"

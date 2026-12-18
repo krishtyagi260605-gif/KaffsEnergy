@@ -8,7 +8,7 @@ export default function SituationsSection() {
       tag: 'Work & Calls',
       title: 'Lock in before important calls.',
       description:
-        'When your focus starts slipping mid-afternoon, one Cool Mint strip helps clear your head and keeps breath fresh in 30 seconds.',
+        'When your focus starts slipping mid-afternoon, one Cool Mint strip clears your head and keeps breath fresh in 30 seconds.',
       benefit: 'Fresh breath + clean alertness',
       Icon: Briefcase,
     },
@@ -17,7 +17,7 @@ export default function SituationsSection() {
       tag: 'Late Drives',
       title: 'Stay alert on long highway stretches.',
       description:
-        'Keep a pack in your car console. Quick, one-handed, and easy to take on the move when you need steady attention.',
+        'Keep the 10-strip pocket box or tin in your console. Easy, one-handed, and ready anytime on late drives.',
       benefit: 'Zero spills • Pocket ready',
       Icon: Car,
     },
@@ -26,7 +26,7 @@ export default function SituationsSection() {
       tag: 'Gym & Sports',
       title: 'Pre-session drive without feeling full.',
       description:
-        'Two strips give 80mg clean caffeine right before heavy lifts or runs—no heavy liquids sloshing in your stomach.',
+        'Two strips give 80mg clean caffeine right before heavy lifts or runs—no heavy liquids weighing down your stomach.',
       benefit: 'Light on your stomach',
       Icon: Dumbbell,
     },
@@ -35,7 +35,7 @@ export default function SituationsSection() {
       tag: 'Study & Sprints',
       title: 'Steady focus without racing heartbeats.',
       description:
-        '40mg caffeine combined with L-theanine delivers calm clarity so you finish deep work without feeling shaky afterward.',
+        '40mg caffeine combined with L-theanine delivers calm clarity so you finish deep work cleanly without a crash.',
       benefit: 'Smooth finish, no crash',
       Icon: BookOpen,
     },
@@ -49,7 +49,7 @@ export default function SituationsSection() {
       <div className="max-w-6xl mx-auto space-y-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-2 max-w-xl">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#0E92B2] dark:text-[#4AD0EE]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#1F8E6B] dark:text-[#54C29F]">
               Everyday Focus
             </span>
             <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0A121C] dark:text-white leading-tight">
@@ -57,7 +57,7 @@ export default function SituationsSection() {
             </h2>
           </div>
           <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md">
-            Slip a thin pack into your wallet, bag, or pocket so clean focus is always within reach.
+            Slip a slim 10-strip pack into your wallet, bag, or pocket so clean focus is always within reach.
           </p>
         </div>
 
@@ -67,11 +67,11 @@ export default function SituationsSection() {
             return (
               <div
                 key={idx}
-                className="p-6 rounded-2xl bg-[#F7F9FB] dark:bg-[#111924] border border-slate-200/80 dark:border-white/[0.08] hover:border-[#0E92B2]/40 dark:hover:border-[#4AD0EE]/40 transition-all flex flex-col justify-between space-y-5"
+                className="p-6 rounded-2xl bg-[#F7F9FB] dark:bg-[#111924] border border-slate-200/80 dark:border-white/[0.08] hover:border-[#1F8E6B]/40 dark:hover:border-[#54C29F]/40 transition-all flex flex-col justify-between space-y-5"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <div className="w-9 h-9 rounded-xl bg-white dark:bg-white/[0.06] border border-slate-200 dark:border-white/10 flex items-center justify-center text-[#0E92B2] dark:text-[#4AD0EE]">
+                    <div className="w-9 h-9 rounded-xl bg-white dark:bg-white/[0.06] border border-slate-200 dark:border-white/10 flex items-center justify-center text-[#1F8E6B] dark:text-[#54C29F]">
                       <Icon className="w-4 h-4" />
                     </div>
                     <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
@@ -93,7 +93,7 @@ export default function SituationsSection() {
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-slate-200/70 dark:border-white/[0.06] flex items-center gap-1.5 text-[11px] font-semibold text-[#0C8BA8] dark:text-[#4AD0EE]">
+                <div className="pt-3 border-t border-slate-200/70 dark:border-white/[0.06] flex items-center gap-1.5 text-[11px] font-semibold text-[#1B7F60] dark:text-[#54C29F]">
                   <Check className="w-3.5 h-3.5 shrink-0" />
                   <span>{item.benefit}</span>
                 </div>
